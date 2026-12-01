@@ -12,7 +12,7 @@ generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 **Current stable**: v2 (2.11, Sep 2026; patches through 2.11.13). No 3.0 date yet, but 2.9 deprecated the flags 3.0 will drop. **LLM default bias**: Turborepo 1.x, where the top-level config key was `pipeline` and the engine was a Go binary; also `--parallel`, `--no-cache`, `turbo-ignore`, and the daemon.
 
 ## The shift
-v2 renamed the `turbo.json` `pipeline` key to `tasks`, shipped first-class Watch Mode (`turbo watch`) and Boundaries (module-boundary enforcement), and the engine is fully Rust. `turbo query` (affected queries over the monorepo) is stable since 2.9; 2.10 added deferred input hashing, combinable `--affected` and `--filter`, and local cache eviction; 2.11 adds experimental Rust (Cargo), Python (uv), and Go workspaces in the same task graph. It is owned and developed by Vercel; [Nx](nx.md) is the inference-first alternative.
+v2 renamed the `turbo.json` `pipeline` key to `tasks`, shipped first-class Watch Mode (`turbo watch`) and Boundaries (module-boundary enforcement), and the engine is fully Rust. `turbo query` (affected queries over the monorepo) is stable since 2.9; 2.10 added graceful task shutdown, deferred input hashing, combinable `--affected` and `--filter`, and local cache eviction; 2.11 adds experimental Rust (Cargo), Python (uv), and Go workspaces in the same task graph. It is owned and developed by Vercel; [Nx](nx.md) is the inference-first alternative.
 
 ## Stop / Start
 | Stop (Turborepo 1.x habits) | Start (Turborepo 2.11) |
@@ -36,6 +36,9 @@ v2 renamed the `turbo.json` `pipeline` key to `tasks`, shipped first-class Watch
 - `.turbo/cache` grows unbounded unless you set `cacheMaxAge` (e.g. `"7d"`) or `cacheMaxSize` (e.g. `"10GB"`); the team plans to evict by default in 3.0.
 - v2 tightened env handling: env vars must be declared (`env`/`globalEnv`) for correct hashing, or caching is wrong.
 - `--graph` image outputs (`.png`, `.jpg`, `.pdf`) and `.json` are deprecated; use `.svg`/`.html`/`.mermaid`/`.dot` or `turbo query`.
+
+## Companion
+[Nx](./nx.md) is the heavier alternative when the monorepo needs generators, inferred targets, and polyglot support.
 
 ## Agent skills
 Turborepo publishes an official agent skill (`npx skills add vercel/turborepo`). Setting `"agentGuidance": true` in the root `turbo.json` keeps a managed block in `AGENTS.md` that points agents at the docs bundled with the installed `turbo` package (version-matched, offline). Prefer those over training-data recall.

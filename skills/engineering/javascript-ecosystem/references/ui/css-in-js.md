@@ -37,6 +37,7 @@ Material UI styling engine in [mui.md](./mui.md); Tailwind in [tailwind.md](./ta
 - https://styled-components.com/blog/celebrating-a-decade-of-styled-components
 - https://styled-components.com/docs/advanced (React Server Components section)
 - https://styled-components.com/releases
+- https://styled-components.com/docs/v7
 - https://nextjs.org/docs/app/guides/css-in-js
 - https://github.com/chakra-ui/panda/releases (`@pandacss/dev@2.0.0`)
 - https://panda-css.com/docs/get-started/upgrading-to-v2

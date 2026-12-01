@@ -32,7 +32,7 @@ Jest 30 is faster and leaner with a modernized toolchain (jsdom 26, dropped lega
 - 30.5 swapped the file watcher to `@parcel/watcher`; watch-mode quirks after upgrading usually trace to that.
 
 ## Companion
-[Vitest](vitest.md) replaces Jest in Vite and ESM projects; component tests on either runner use [Testing Library](testing-library.md).
+[Vitest](vitest.md) replaces Jest in Vite and ESM projects, and its API is close enough that migrating is mostly config; component tests on either runner use [Testing Library](testing-library.md).
 
 ## Sources
 - https://jestjs.io/blog/2025/06/04/jest-30

@@ -35,6 +35,7 @@ Vite 8 replaced the esbuild plus Rollup pair with Rolldown as its single Rust bu
 - Oxc does not lower native decorators, and plugin-legacy no longer does ES5 transforms. Use Babel or SWC where needed.
 - Default browser target rose to Chrome/Edge 111, Firefox 114, Safari 16.4.
 - 8.4 adds `server.fs.strict: 'extended'` (allow-list file serving); the team plans to make it the default in the next major.
+- Vite 8 installs about 15 MB more than Vite 7, mostly because `lightningcss` is now a regular dependency instead of an optional peer.
 - Low-risk path for large apps: move to `rolldown-vite` on Vite 7 first, then to Vite 8.
 
 ## Sources

@@ -29,6 +29,7 @@ Pinia is the official, default Vue store; Vuex is maintenance-only and should no
 - Peer dependencies for v4: `vue` ^3.5.11, `typescript` >=5.6, `@vue/devtools-api` ^8. A package manager that skips peer installs leaves the devtools API missing, so add it explicitly.
 - Check CJS-based test or build tooling (for example older Jest configs) on the v4 upgrade, since there is no CJS build anymore.
 - In setup stores you must return everything you want exposed, and use `storeToRefs()` to destructure state and getters without losing reactivity (v4 skips nullish values and warns on invalid properties).
+- v4 rewrote errors and dev warnings as structured diagnostics (via Nostics), so tests that match exact warning text may need updating.
 - Pinia uses `Object.hasOwn()`; older browsers need a polyfill.
 - 4.1 added `getStores()` and warns when a replaced store is disposed.
 - Nuxt uses `@pinia/nuxt` 1.x alongside Pinia 4 (Nuxt 5 compatible since 4.0.3).
@@ -38,6 +39,7 @@ Vue paradigm notes in [../frameworks/vue.md](../frameworks/vue.md).
 
 ## Sources
 - https://github.com/vuejs/pinia/releases
+- https://github.com/vuejs/pinia/releases/tag/v4.0.0
 - https://pinia.vuejs.org/getting-started.html
 - https://pinia.vuejs.org/cookbook/migration-v2-v3.html
 - https://pinia.vuejs.org/core-concepts/

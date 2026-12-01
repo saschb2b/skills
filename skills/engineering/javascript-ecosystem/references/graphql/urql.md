@@ -29,7 +29,7 @@ urql stays a lightweight, exchange-based client: behavior is composed from middl
 
 ## Gotchas
 - urql uses the `wonka` streaming library; version skew with `wonka` causes subtle bugs and bundle bloat.
-- Framework bindings version independently of `@urql/core`; check each package, not just the `urql` meta-package.
+- Framework bindings version independently of `@urql/core`; check each package, not just the `urql` meta-package. The React binding is 5.x while the core is 6.x, so the two numbers are expected to disagree.
 - Maintenance moved to the community `urql-graphql` org; some docs still reference Formidable.
 - The GET default also applies to persisted queries; turn it off there with `preferGetForPersistedQueries: false` on the persisted exchange. Check proxies and CDNs that treat GET and POST differently.
 - Keep the core in step with the bindings: `urql` 5 peers on `@urql/core` 6, and the current Vue binding depends on it too.

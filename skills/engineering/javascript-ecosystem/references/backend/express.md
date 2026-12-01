@@ -31,6 +31,7 @@ Express 5 finally shipped after a long gestation, focused on stability and secur
 - `express.urlencoded()` now defaults to `extended: false`; pass `{ extended: true }` to keep v4 nested-object parsing.
 - An unmatched optional param is now omitted from `req.params` entirely (v4 set it to `undefined`).
 - Express 5 requires Node 18+.
+- 5.2.0 shipped an erroneous breaking change to the extended query parser, reverted in 5.2.1. Never pin exactly 5.2.0.
 - The official support table still lists v4.x as supported (ongoing, only its latest release line), and `express@4` keeps receiving security releases, so do not assume a recent codebase is v5. Check the version.
 - 5.3 changed some response bytes: `Content-Disposition` file names that are valid tokens are no longer quoted, and `res.send()` keeps existing `Content-Type` parameters. Update tests that assert exact headers.
 

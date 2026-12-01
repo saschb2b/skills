@@ -31,6 +31,7 @@ Initialization now centers on a dated `defaults` snapshot (latest `defaults: '20
 - Cookieless mode must also be enabled in project settings, or cookieless events are ignored.
 - In serverless handlers call `await posthog.shutdown()` (inside Next.js `after()` on 15.1+) or events are lost.
 - posthog-js ships many releases per day; pin a version in production.
+- Every `defaults` snapshot changes behavior (2026-05-30 turned on `split_storage` and debounced persistence writes, 2026-08-29 `cookieWinsOnConflict`, 2026-08-30 `session_recording.captureJsonLd`). Bump the date deliberately and read that snapshot's entry in the config docs.
 
 ## Agent skills
 PostHog publishes official agent skills (`PostHog/skills`; in Claude Code: `/plugin marketplace add PostHog/skills`, then `/plugin install posthog-integration@posthog-skills`) and a setup wizard (`npx @posthog/wizard`).

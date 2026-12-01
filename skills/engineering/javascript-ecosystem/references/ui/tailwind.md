@@ -12,7 +12,7 @@ generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 **Current stable**: v4.3 (May 2026; latest patch 4.3.5, Nov 2026). v4.0 shipped Jan 2025; v3 lives on as the `v3-lts` tag. **LLM default bias**: v3.x. A JavaScript `tailwind.config.js` with `content` globs and `theme.extend`, the `@tailwind base/components/utilities` directives, and PostCSS/JIT as the engine.
 
 ## The shift
-v4 is a ground-up rewrite on the Rust "Oxide" engine with a CSS-first configuration model. There is no `tailwind.config.js` by default. You configure the design system inside CSS via `@theme`, and a single `@import "tailwindcss";` replaces the three `@tailwind` directives. v4 is the default for new projects.
+v4 is a ground-up rewrite on the Rust "Oxide" engine with a CSS-first configuration model. There is no `tailwind.config.js` by default. You configure the design system inside CSS via `@theme`, and a single `@import "tailwindcss";` replaces the three `@tailwind` directives. v4 is the default for new projects. v4.2 and v4.3 are additive (logical property utilities, the `mauve`/`olive`/`mist`/`taupe` palettes, `zoom-*` and `tab-*` utilities, built-in scrollbar styling); the paradigm is unchanged.
 
 ## Stop / Start
 | Stop (LLM default) | Start (Tailwind v4) |

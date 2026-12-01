@@ -33,7 +33,7 @@ v1 (RC) introduces Relational Queries v2 (a rewritten `db.query` and relations f
 - With `withReplicas()`, queries go to the primary by default; read replicas need `db.$replica`. `DrizzleQueryError` omits params unless `paramsInErrors: true`.
 - `drizzle-kit` `schemaFilter` now defaults to all schemas (it was `public` only), and the migrator applies every missing migration regardless of timestamp order. Keep migration folder names stable.
 - RQB v2 many-to-many uses `.through()` on the `from`/`to` columns; the legacy `relations()` helper moved to `drizzle-orm/_relations`.
-- v1 adds MSSQL and CockroachDB support across `drizzle-orm`, `drizzle-kit`, and `drizzle-seed`.
+- v1 adds MSSQL and CockroachDB support across `drizzle-orm`, `drizzle-kit`, and `drizzle-seed`, plus native Effect v4 support (from rc.1, e.g. `drizzle-orm/effect-postgres`).
 
 ## Companion
 The other mainstream TypeScript ORM is [Prisma](prisma.md), schema-first with a generated client; Drizzle's validator subpaths pair with [Zod](../forms/zod.md).

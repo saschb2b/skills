@@ -30,6 +30,7 @@ Nodemailer is still the canonical lower-level SMTP and transport library; the ro
 - The `'NoAuth'` to `'ENOAUTH'` rename in v8 silently breaks error-handling switch statements; grep for it.
 - v9 turns on certificate validation for remote attachments, OAuth2 token endpoints, and proxy CONNECT. Fetches that worked against self-signed or expired certs now fail.
 - If you used Nodemailer's SES integration, the v7 SESv2 migration requires code changes.
+- If a project cannot move to 10 yet, keep it at 9.0.5 or newer: 9.0.2 through 9.0.5 hardened STARTTLS, SMTP response parsing, and header and DKIM tag encoding against injection.
 - Newer per-send controls: `AbortSignal` support (10.5), `maxRecipients` (9.1), and `info.serverMessageId` from the final 250 reply (10.2).
 - Nodemailer sends but does not template; pair it with React Email's awaited `render()` output.
 

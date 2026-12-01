@@ -33,7 +33,11 @@ The New Architecture (Fabric renderer, TurboModules, JSI) became the default in 
 - Expo SDK 58 makes Expo Router server output the default and stabilizes data loaders, SSR, middleware, and native tabs; `withLayoutContext` is deprecated for `integrateWithRouter`. Android release builds enable R8 by default.
 - Deprecated for removal: `react-native/Libraries/Core/InitializeCore` (use `react-native/setup-env`), `ImageBackground`, iOS `InputAccessoryView`.
 - React Native 0.88 runs React 19.3, so the React 19 component-level corrections (function components, Hooks, `ref` as a prop) in [../frameworks/react.md](../frameworks/react.md) apply to React Native components too.
+- Upgrade `react-native` through the Expo SDK (`npx expo install expo@^58.0.0 --fix`), not by bumping it on its own. Each SDK pins one React Native version, and an SDK can trail the bare React Native latest by a version.
 - Expo is a production-grade framework now, not just a prototyping sandbox; the bare workflow remains for constrained cases.
+
+## Companion
+[../frameworks/react.md](../frameworks/react.md) covers the component model and hooks that React Native shares with the web.
 
 ## Agent skills
 Expo publishes official agent skills (`npx skills add expo/skills`, or the Claude Code plugin `expo@claude-plugins-official`, which also registers the Expo MCP server), documented at docs.expo.dev/skills. Names are `expo-*` and `eas-*` (for example `expo-router`, `expo-native-ui`, `expo-upgrade`, `expo-data-fetching`, `eas-update`). The 0.87 release post points to a `migrate-to-strict-api` skill for the Strict TypeScript API migration. For Expo and React Native work, prefer the official skills.

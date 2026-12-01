@@ -30,7 +30,8 @@ Clerk is the leading managed and hosted identity provider, with prebuilt compone
 - "Core" version is not the npm package version: Core 2 spans `@clerk/nextjs` v5 and v6, Core 3 is v7. Do not conflate them.
 - The async `auth()` change is the single most common thing LLMs get wrong in App Router code. Always `await` it.
 - Core 3 needs Node 20.9+ and Next.js 15.2.3+ (Next 13 and 14 are unsupported). Put `<ClerkProvider>` inside `<body>`.
-- `npx @clerk/upgrade` automates the renames; flows using `setActive` still need manual edits (`beforeEmit` became `navigate`).
+- Run `npx @clerk/upgrade` first: it automates the renames and catches re-exports and aliased imports that a manual search misses. Flows using `setActive` still need manual edits (`beforeEmit` became `navigate`).
+- `auth.protect()` now returns 401 (not 404) for unauthenticated server actions. Clerk Elements is deprecated in favor of the redesigned hooks.
 - `getToken()` now throws `ClerkOfflineError` offline (it used to return `null`), and during SSR `useAuth().getToken` throws.
 - Clerk is managed SaaS (data on Clerk, usage pricing, vendor lock-in), categorically different from self-hosting Auth.js or Better Auth.
 - App Router requires `clerkMiddleware()` present, or `auth()` throws.
@@ -46,4 +47,5 @@ Clerk publishes official agent skills (`npx skills add clerk/skills`) and a host
 - https://clerk.com/docs/guides/development/upgrading/upgrade-guides/core-3
 - https://clerk.com/docs/guides/development/upgrading/versioning
 - https://clerk.com/docs/guides/development/upgrading/upgrade-guides/nextjs-v6
+- https://clerk.com/changelog/2026-03-03-core-3
 - https://github.com/clerk/skills

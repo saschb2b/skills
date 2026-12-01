@@ -35,6 +35,9 @@ TypeScript 7 is the Go-based native compiler, about 10x faster, shipped as the r
 - `rootDir` now defaults to the tsconfig's directory; set `"rootDir": "./src"` if output paths shift.
 - `--checkers` (default 4), `--builders`, and `--singleThreaded` tune parallelism; more workers means more memory in CI.
 
+## Companion
+[Node.js](./node.md) covers native type stripping, which removes the build step for plain Node scripts and is why `erasableSyntaxOnly` matters. [Vite](./vite.md) covers the bundler that transpiles types (via Oxc) without checking them, so `tsc` stays the type checker.
+
 ## Sources
 - https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
 - https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/

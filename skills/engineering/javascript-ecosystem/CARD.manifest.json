@@ -5,7 +5,7 @@
   },
   {
     "path": "SKILL.md",
-    "sha256": "e8bbf9a1063fc7e89a30b67f479c4fbabb2bcad2fa137be7dddca65874cb02e1"
+    "sha256": "6c08c7d9b603202c96d368df7282601f288d8700123daa4792a6c00f863f2288"
   },
   {
     "path": "_template.md",
@@ -17,7 +17,7 @@
   },
   {
     "path": "references/ai-sdk/anthropic-sdk.md",
-    "sha256": "e19d2da7b0ff5240c6e84c1eb5ad96eaf8ae8f32561f0519c84ff6a7cbba0cde"
+    "sha256": "cec79231c99a420f57ab5e2a23b2b54ab80df3808fe96b216ea4c1c77f956fc2"
   },
   {
     "path": "references/ai-sdk/index.md",
@@ -29,11 +29,11 @@
   },
   {
     "path": "references/ai-sdk/vercel-ai-sdk.md",
-    "sha256": "84248e789562f55192434436bad88a982c7f634f2177421c5b3e72eb1da2a3cc"
+    "sha256": "e24e4bc72b7bde4f84e1ccfd5b45577f49f9eab58b8a16e109d1f9162a04c630"
   },
   {
     "path": "references/api-codegen/graphql-codegen.md",
-    "sha256": "d70a291a5595cf52db30dd49dbd2cadcfbf3b0aa015acc21c72daea02ed3ca13"
+    "sha256": "26f56809c891acece5564c4fe73ad6c2552a32f223556b342ef766acc870f519"
   },
   {
     "path": "references/api-codegen/hey-api.md",
@@ -45,27 +45,27 @@
   },
   {
     "path": "references/api-codegen/openapi-fetch.md",
-    "sha256": "326541815d6fc54daac4461aba3824c8afe891763e2e44b4cac1c664712653f0"
+    "sha256": "cb2887052025cd767852748c1e5b9e24b22ef76dc51feab1285bed2323f96781"
   },
   {
     "path": "references/api-codegen/orval.md",
-    "sha256": "9b6d6c92a5655675c0bea829d8b0e9484cf731dfdd5e8a206d79e1b086621f7a"
+    "sha256": "33e4f96c121fb7deb28cd19ea0b4187720c6c96f8b96a0a3176a40c7193e53e3"
   },
   {
     "path": "references/api-codegen/setup.md",
-    "sha256": "b2984ffb1b60f4f4db3adf29a0ee5e04ee511227688ae961fc97b6e50c092246"
+    "sha256": "911245153c8718291fc3543d2e493709a4b76d1248da7c99adf9d6846f0dd6c7"
   },
   {
     "path": "references/auth/auth-js.md",
-    "sha256": "da651c61026f3b9c8142080cc1cdfd1ed837aa9587c07c6e9f25ef6266bfff99"
+    "sha256": "e5da33c437f6b3c9bfee0c8bd5f9eb1ea3265fd9b16b3b87caa5f113c3bc392f"
   },
   {
     "path": "references/auth/better-auth.md",
-    "sha256": "ed2ed49afa59aaf18300d4fe8fb272e53228a637607a0a4ee0e71298f5c13e71"
+    "sha256": "606653c74fe9033164947eefabb3ebd7ea69163c58b3fca9515a88c7c1e89e57"
   },
   {
     "path": "references/auth/clerk.md",
-    "sha256": "5ab6bc135e1f1703116922d8ef4f6d94605684e128dfcca55b06c5d9ef6bd988"
+    "sha256": "0d10830d211453ccec5bbbae01197cb87afef1677bf429022954fe65a5253fbf"
   },
   {
     "path": "references/auth/index.md",
@@ -73,19 +73,19 @@
   },
   {
     "path": "references/backend/drizzle.md",
-    "sha256": "270764870389bd3c03346b9628c8072a0017615afc3e6e7f8485dfeda9ee8fa0"
+    "sha256": "a53cb89e7e65d87cc9091bad7cbd49f4d415cf2a7bcef8f8b79a69750c34ef10"
   },
   {
     "path": "references/backend/express.md",
-    "sha256": "3801fd4fca39f661ba274bfd7ed7469d2071f847e65538913db5bee4518060eb"
+    "sha256": "4ec149e46ff09042c96d7d066568b8c63a74a63ad99f9e6d170beccdbbc0da45"
   },
   {
     "path": "references/backend/fastify.md",
-    "sha256": "20fadb201bbe878611d9686a688bcae5378823936683e399150f3223561b3918"
+    "sha256": "8a40917431e8d6f0b77de703d4d96340f7ce6e560ef43a6fd48e4ae63516cd5b"
   },
   {
     "path": "references/backend/hono.md",
-    "sha256": "4f847c198ce2ff9b5a17b28dabf241e40fac03f7beaeb8a597e52fdedf0d72e1"
+    "sha256": "f21ae210ed9689bfdbf3453d7b20d76365360bc83fee2e4f6a2bd26d80769ae7"
   },
   {
     "path": "references/backend/index.md",
@@ -93,11 +93,11 @@
   },
   {
     "path": "references/backend/nitro.md",
-    "sha256": "e1a54cac9838ddc06114f4a94df3594206fbf5ccdd619716334407fabe52fc3a"
+    "sha256": "76004ef3c91666411fe474cb0cc86fddba32cc4bc64b718e2bca5a31f4719b37"
   },
   {
     "path": "references/backend/prisma.md",
-    "sha256": "2af6e281088ab6192e4933eddedbef320532f0142d068d608aa791ee26ae3ea6"
+    "sha256": "bfd5675b893e00e38f91eef6dce26bbb2ff6b416a956e70200ac85d323301d28"
   },
   {
     "path": "references/backend/trpc.md",
@@ -113,7 +113,7 @@
   },
   {
     "path": "references/cms/sanity.md",
-    "sha256": "6e2fee46e0a4f6132149713f334862fabd5803bf36c15466c9bc16225e5f7216"
+    "sha256": "178747ed60830089135a4d648c8c2c85ebeec0a2175191e070af5bc43887811e"
   },
   {
     "path": "references/cms/strapi.md",
@@ -133,7 +133,7 @@
   },
   {
     "path": "references/data/pinia.md",
-    "sha256": "118918ea6aec5a6d13c2cdd28e696ef3116a02f462f3aa3436ed8826a873b17d"
+    "sha256": "941fef68da6b9d82e9233f93d0cce9b12c3f80dda13e22ba4ddd498fe6625345"
   },
   {
     "path": "references/data/redux-toolkit.md",
@@ -141,11 +141,11 @@
   },
   {
     "path": "references/data/swr.md",
-    "sha256": "cea7303bb0abda7be4288d811a3d8f40209d103d45d1bffe2337917abae8da40"
+    "sha256": "55ba32d16ef69e58e78da9ecf2aa95661461c6fc2b2a0601eb4922594f55a9ab"
   },
   {
     "path": "references/data/tanstack-query.md",
-    "sha256": "ca7a29479c62c05f1cb9b63c7f8f6497a9357d83457016d86cf73818840adc16"
+    "sha256": "d73eedcc18eb2afd302f8a5109789695879fc8c742905d57cfa6113eab20d9ec"
   },
   {
     "path": "references/data/zustand.md",
@@ -173,11 +173,11 @@
   },
   {
     "path": "references/email/nodemailer.md",
-    "sha256": "47e59777665734534f9ff2aed29dcd243f9077c95ceaa6a2c46c4f392cf68187"
+    "sha256": "448085c91f1babb40d20467c6109c961de676b857b67dc4f55995606929a2d5b"
   },
   {
     "path": "references/email/react-email.md",
-    "sha256": "cceaaa0c0352729905bdeb03a0a738a3847dfb9339c4556ad8dda7df8ae0046b"
+    "sha256": "a6c89a017f9f7c858f0604e60de39144d3ae1cc24402d36f3ea0d32b35b6b452"
   },
   {
     "path": "references/email/resend.md",
@@ -189,11 +189,11 @@
   },
   {
     "path": "references/forms/react-hook-form.md",
-    "sha256": "b1a2b90f378ce62b9c179141e2362c8ea85dc552b64af83f2addf879dfe725ec"
+    "sha256": "7f7bae516c768e1081c0e69161a9042f975b6d4c2ec06eb56fa27397e2d6479e"
   },
   {
     "path": "references/forms/tanstack-form.md",
-    "sha256": "99ccedb103f6f8a5be572e0886e4a3400396f2dc5ac9e42f7ccde36788f7e792"
+    "sha256": "c50754c444d230f9890260d819caa6b209a0ae593c2bbb0cf51f6c965cb48dcc"
   },
   {
     "path": "references/forms/zod.md",
@@ -209,7 +209,7 @@
   },
   {
     "path": "references/frameworks/react-rules.md",
-    "sha256": "97fb036a2a81b41b61213fddfa7a8eabcf4dc2170ac044237020b99a4586b3fe"
+    "sha256": "4af66f0af39aa9160d496c327c4c039305b6ba7cc5ac9f10a5c3f9d2b5c622ec"
   },
   {
     "path": "references/frameworks/react.md",
@@ -217,7 +217,7 @@
   },
   {
     "path": "references/frameworks/solid.md",
-    "sha256": "118eb66436740e775893e9d238803dfedd5d0595b4f85006359d5f0376281243"
+    "sha256": "20007f17f25efb16d8d1cdbc3c78238b76bb0db26dfd8e9d5e1889396344316e"
   },
   {
     "path": "references/frameworks/svelte.md",
@@ -229,11 +229,11 @@
   },
   {
     "path": "references/graphql/apollo-client.md",
-    "sha256": "d29b39dcff35a38da851fcab8558e208cc039dbfc009748fb818f89e38f32b81"
+    "sha256": "49a1fc5f3e9bcb5b3507cad6b33c4fdf7635ecab626c4aa2214cdf77d7602b3f"
   },
   {
     "path": "references/graphql/graphql-request.md",
-    "sha256": "d79cd67c91841631e9af36b5c1c819318d8d75adc78436f6589ef201dcee95ec"
+    "sha256": "8aae0a2140be0a831c266802ce4750cd80bec9a1965c9ea0198dd61fc54fb801"
   },
   {
     "path": "references/graphql/index.md",
@@ -241,11 +241,11 @@
   },
   {
     "path": "references/graphql/urql.md",
-    "sha256": "1c935df3ff4bba2075eead80bfea2c2d90b9b3085355b1b5dac498ed1d3ca2a4"
+    "sha256": "584e6944984ede276cdd632d50d457b109bc88d9db95006f6885b0615cbca6a5"
   },
   {
     "path": "references/i18n/i18next.md",
-    "sha256": "e4dbaa74ef13df96e97fbc6132828586fa189be47b4a7678f9b81aa3bca1b436"
+    "sha256": "a60fdd6e8e5a66c388088a99830e17972dac27e591a0deb3919c9f8a03da7843"
   },
   {
     "path": "references/i18n/index.md",
@@ -269,7 +269,7 @@
   },
   {
     "path": "references/log.md",
-    "sha256": "65501f580dfd480531bdf4c40991e3bb1d36a07d95b48de85b694858d647f61b"
+    "sha256": "1330252238f2a0b22d5e22ff41713f1dfc66cf93543c11162628d249355ea1ed"
   },
   {
     "path": "references/meta-frameworks/analog.md",
@@ -277,7 +277,7 @@
   },
   {
     "path": "references/meta-frameworks/astro.md",
-    "sha256": "c185aa4548fc6b45dba605144bec27baa7981037486abccbe7f85045ecc9242e"
+    "sha256": "3c1f61c6cb145a060d55e11ea1c7c44a3e3f97150fef368d349a253fad0ca697"
   },
   {
     "path": "references/meta-frameworks/index.md",
@@ -289,7 +289,7 @@
   },
   {
     "path": "references/meta-frameworks/nuxt.md",
-    "sha256": "e9be4e86fde77ef15ea79dc688db5560d6a3073656b06d79380bef56cebfd027"
+    "sha256": "bdd449f4d6a5a0e31b0b5b04483139c5d01940d10be91d0194e4f93cd3612a3a"
   },
   {
     "path": "references/meta-frameworks/react-router.md",
@@ -297,7 +297,7 @@
   },
   {
     "path": "references/meta-frameworks/sveltekit.md",
-    "sha256": "b007b7f02bffd9306cfb95b33617ee9a8d8ded7218521a6742f60b45b10c02c3"
+    "sha256": "52e9d2b4ae253792c1a7238a7f9191530728889d1103158bfc2b654696ef31f7"
   },
   {
     "path": "references/meta-frameworks/tanstack-router.md",
@@ -313,7 +313,7 @@
   },
   {
     "path": "references/mobile/react-native.md",
-    "sha256": "7481ed9afac10fc3c275d5a8f5a727374e9c58efd6f6858b1c63734721d95d7d"
+    "sha256": "814ad5158fc3204e074231cdc326117aa926aec430c52fcb1413ca275cad3464"
   },
   {
     "path": "references/observability/index.md",
@@ -325,7 +325,7 @@
   },
   {
     "path": "references/observability/posthog.md",
-    "sha256": "ebcd7f962631e7e6b0fcaf0c765498433d9aba2f10760ca747e5634246e0b26a"
+    "sha256": "dc8f9349c89be9874c18c24c3a65f0ee118c6891573a919ab08d7e5f92b2b6e6"
   },
   {
     "path": "references/observability/sentry.md",
@@ -349,7 +349,7 @@
   },
   {
     "path": "references/testing/cypress.md",
-    "sha256": "181ef33c39bf26a09363207330e8e147105e4b91bded2e77f1167290eac7a61f"
+    "sha256": "2f608a539b898f943f17fc7866d7361d6e48c4656e79ecf3fd5c20a2c3353ddb"
   },
   {
     "path": "references/testing/index.md",
@@ -357,11 +357,11 @@
   },
   {
     "path": "references/testing/jest.md",
-    "sha256": "7fd1039bfb356f2954a35f39f2538a489a82dcda9f2184646851e2f92668cd4c"
+    "sha256": "bb64b9073e17bb544918b2cdc103e6866e87caf4507406f07c8348141238272e"
   },
   {
     "path": "references/testing/playwright.md",
-    "sha256": "41190374e701e856ffe73559c37a3ab899e0c4fe5f863e7fcfea9c571ae08096"
+    "sha256": "d6a1568b2f9feef7a0eeaf653c17cfa08b8542f6471d15d4ff18024af0a9c077"
   },
   {
     "path": "references/testing/testing-library.md",
@@ -369,15 +369,15 @@
   },
   {
     "path": "references/testing/vitest.md",
-    "sha256": "41425d60854aba319ef838970ebe760a40f5cd20838b386338974480bb04840c"
+    "sha256": "dffc1e5687f2c4cc233fc505ce35f370ad3ce7376864e141e46321193d010665"
   },
   {
     "path": "references/tooling/biome.md",
-    "sha256": "a91718b4e9d28a2a044aa4938119d1a603b90c64bf9975b39e2c6b5ca1b1d9aa"
+    "sha256": "b8b18048df8e2375c985ab3b19100f4764abee7abbbb040493327d6aa9a07ad8"
   },
   {
     "path": "references/tooling/eslint.md",
-    "sha256": "60118b44d6485f1f6a06808dc431317fb91dc4181dd3ccc0cf67ce1a83e84617"
+    "sha256": "a89dcfaa3b51d82e71a6c458237401bd048d0350253a5d3085320257dd7d5ede"
   },
   {
     "path": "references/tooling/index.md",
@@ -385,15 +385,15 @@
   },
   {
     "path": "references/tooling/node.md",
-    "sha256": "2cc34a51519500588ed4f683d631657c072826a5713575d23fd4f92ee540ce69"
+    "sha256": "404b6e26b4b870a5168da829ff1921286cc7d2b46941082197acefdc1566b539"
   },
   {
     "path": "references/tooling/nx.md",
-    "sha256": "20596d50220d9bf2a0078a43ca9edc474ed823604501affb153d37e1adec575b"
+    "sha256": "e80041690cc8dcb89a6a85c3b6a900a9423575c63757808af4f0ead93df766f7"
   },
   {
     "path": "references/tooling/package-managers.md",
-    "sha256": "ff3e3e5c6b884b006f24277f64a2a9b75ebc90a64a540efd5a4e4348efb79e2d"
+    "sha256": "4e1e85c05343fd2b75c6bfabffc2a941ff26debba6e1b654a7ddd484f7dd3305"
   },
   {
     "path": "references/tooling/storybook.md",
@@ -401,15 +401,15 @@
   },
   {
     "path": "references/tooling/turborepo.md",
-    "sha256": "1f3ab1d45b7c12445d734317e8db0e8ebd1c3f4e3ec2a4445e9cd4664deddebc"
+    "sha256": "483bc6a55fe89c251d9b1de3e7aadaf63498d8135d08d5ea541a2bed04708c9e"
   },
   {
     "path": "references/tooling/typescript.md",
-    "sha256": "f0575bc20a87e3d012679d4850558eb71ae0a4e6bcde3992de02da3b05b16c7f"
+    "sha256": "1eb0bcd0a6ae906c258d05801128e02e68904a92685cfea273373b572e8930f5"
   },
   {
     "path": "references/tooling/vite.md",
-    "sha256": "8b7bc6149b53fd9efcedadfbcb3724fab78fb9de7bdf64898ed742d3bdb49f0c"
+    "sha256": "47ff0cdec03b864d9f2fe38562a5bfc0b422f120a7bdbb6a19a801d7e10c9c22"
   },
   {
     "path": "references/ui/angular-material.md",
@@ -417,11 +417,11 @@
   },
   {
     "path": "references/ui/chakra.md",
-    "sha256": "26d688a6dbbd6d0dd7b2e576e3749bd6dbcdf5b2813fec0332afd5c8cf771618"
+    "sha256": "1f34fd6e55bbc39d627b8f846cd9c253c636be2c742a4ef8ca52bc3cd250acf2"
   },
   {
     "path": "references/ui/css-in-js.md",
-    "sha256": "2358179a6274f8f74244441618086e426072cee5986379b4080a071f93c05b38"
+    "sha256": "c72f8097290075e57a66ce9cedc89eb8735e2ac92a7304ae8ccff5fb38d1fc8b"
   },
   {
     "path": "references/ui/headless-ui.md",
@@ -445,15 +445,15 @@
   },
   {
     "path": "references/ui/shadcn.md",
-    "sha256": "0642f54815477e8e5dd3bf869a2a452d69eaa039d06419c4f6908d44bb578fa6"
+    "sha256": "da21400170cc4dc8c9628018231037987e3b7f7a631652b3caf728a0718c8e61"
   },
   {
     "path": "references/ui/tailwind.md",
-    "sha256": "880bade3d6ca30fb9f00547559b4db6ad95d54cbaeb366a752fa43da9057bfdd"
+    "sha256": "8a0753b03da9148dee53a91920b47cf3c05c50b9427277d63685a7b5a6fb04a1"
   },
   {
     "path": "references/ui/theme-colors.md",
-    "sha256": "6b26aaa391eae03f0b86396c779a5fa48ab34be80ea5393b8aeb1a477383c7a6"
+    "sha256": "f8bc5288e9c891a030e65e2aae58f0e65ea8e3c06e546cac7de6f475623d8126"
   },
   {
     "path": "references/ui/unocss.md",

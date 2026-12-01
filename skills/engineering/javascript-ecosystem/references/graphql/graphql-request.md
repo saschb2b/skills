@@ -28,7 +28,7 @@ graphql-request remains the minimal, fetch-based, dependency-light client for sc
 - For a typed document-builder client, evaluate Graffle; graphql-request itself is in stable-maintenance. Graffle is still pre-release (only the npm `next` tag, `8.0.0-next.*`, with `latest` a `0.0.0` placeholder), so do not swap it in for production code without pinning.
 
 ## Companion
-When a UI needs caching, dedup, or hooks, step up to the stateful clients in [urql.md](./urql.md) or [apollo-client.md](./apollo-client.md).
+When a UI needs caching, dedup, or hooks, step up to the stateful clients in [urql.md](./urql.md) or [apollo-client.md](./apollo-client.md). Typed documents for its `TypedDocumentNode` inference come from [../api-codegen/graphql-codegen.md](../api-codegen/graphql-codegen.md).
 
 ## Sources
 - https://www.npmjs.com/package/graphql-request

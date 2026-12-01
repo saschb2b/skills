@@ -1,7 +1,7 @@
 {
   "repo": "saschb2b/skills",
   "card_version": "0.1",
-  "count": 23,
+  "count": 26,
   "skills": [
     {
       "skill": "android-compose",
@@ -34,7 +34,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -42,15 +42,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -89,7 +89,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "MEDIUM",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -97,13 +97,13 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "sigstore signature recorded; install cosign to re-verify",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 9,
+      "trust_score": 10,
       "reachable": 13,
       "rarity": "rare",
       "art": {
@@ -145,7 +145,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -153,15 +153,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -219,7 +219,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -227,15 +227,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -275,7 +275,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -283,15 +283,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -304,7 +304,7 @@
       "title": "javascript-ecosystem",
       "description": "Default to the latest stable major versions of JavaScript and TypeScript frameworks and their current paradigms, instead of the older versions and patterns that dominate LLM training data. A...",
       "risk_tier": "executable-L1",
-      "target_digest": "sha256:27c9d0b999be4467a62a49be9cda9b3a547108c691c8071bc004678e192a1e58",
+      "target_digest": "sha256:2fb143ef0695e7b4abdfc50d0e74acfa9d9597cf0fd185ae7a25e118eb2ff813",
       "identity": "did:web:saschb2b.com",
       "expires": "2027-12-01",
       "capability": {
@@ -336,7 +336,7 @@
           "https://api.example.com/v1/",
           "https://app.posthog.com",
           "https://astro.build/blog/astro-5/",
-          "https://astro.build/blog/astro-7"
+          "https://astro.build/blog/astro-6/"
         ]
       },
       "layers": [
@@ -423,7 +423,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -431,15 +431,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -452,9 +452,9 @@
       "title": "odsf",
       "description": "Author, validate, and maintain a design system for AI agents as a conformant Open Design System Format (ODSF) bundle, a profile (v0.2) of Open Knowledge Format v0.2 that adds design tokens, runnable...",
       "risk_tier": "executable-L1",
-      "target_digest": "sha256:f21e1246f5b614f92965a842fb1b332b5143c911228411aec539b7fecc7748db",
+      "target_digest": "sha256:25010fb2b2c4ccd6ca7d1e1ed88942193ea55ed3883324920b64885be62bd835",
       "identity": "did:web:saschb2b.com",
-      "expires": "2027-07-27",
+      "expires": "2027-08-24",
       "capability": {
         "model": "executable",
         "manifest_declared": "permissions.yaml",
@@ -514,9 +514,9 @@
       "title": "okf",
       "description": "Create, inspect, retrieve, author, revise, enrich, audit, repair, research, analyze change impact, migrate, validate, and maintain knowledge for AI agents as conformant Open Knowledge Format (OKF)...",
       "risk_tier": "executable-L1",
-      "target_digest": "sha256:90599a0c2f098c496d33ad48414887900b11ca5415861b432a10a12f8ed78e1e",
+      "target_digest": "sha256:184590b7b9ddcd8efc25d9edfd64175cdffd7e0be0f4af81859fdc5fbe7ef58b",
       "identity": "did:web:saschb2b.com",
-      "expires": "2027-07-27",
+      "expires": "2027-09-01",
       "capability": {
         "model": "executable",
         "manifest_declared": "permissions.yaml",
@@ -531,6 +531,7 @@
           "https://console.cloud.google.com/bigquery?p=acme&d=sales&t=orders",
           "https://developers.google.com/analytics/bigquery/export-schema",
           "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md",
+          "https://github.com/GoogleCloudPlatform/knowledge-catalog/pull/188",
           "https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf",
           "https://react.dev",
           "https://support.google.com/analytics/answer/7029846",
@@ -538,6 +539,71 @@
           "https://wiki.acme.example/sales/orders",
           "https://wiki.acme/finance/revenue-recognition",
           "https://www.saschb2b.com/work"
+        ]
+      },
+      "layers": [
+        "integrity",
+        "authorship",
+        "capability",
+        "content_provenance",
+        "vouching",
+        "freshness"
+      ],
+      "grades": {
+        "integrity": "STRONG",
+        "authorship": "STRONG",
+        "capability": "MEDIUM",
+        "content_provenance": "UNVERIFIED",
+        "vouching": "ABSENT",
+        "freshness": "MEDIUM"
+      },
+      "notes": {
+        "integrity": "digest matches live bundle",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
+        "capability": "permission manifest declared (enforce in sandbox)",
+        "content_provenance": "n/a for executable skills",
+        "vouching": "0 attestation(s) bound to this digest",
+        "freshness": "not expired"
+      },
+      "trust_score": 10,
+      "reachable": 13,
+      "rarity": "rare",
+      "art": {
+        "svg": "CARD.svg",
+        "hero": null
+      }
+    },
+    {
+      "skill": "proof",
+      "bucket": "engineering",
+      "domain": "Testing & Quality",
+      "title": "proof",
+      "description": "Carry a given story to evidence-backed completion through a frozen acceptance contract, independent verification, and a deterministic completion gate. Use when turning a story into checkable...",
+      "risk_tier": "executable-L1",
+      "target_digest": "sha256:33af59d6d6cd026a296cb4cb77cab102df13ec16677e024f10035d3f73d330b0",
+      "identity": "did:web:saschb2b.com",
+      "expires": "2027-09-16",
+      "capability": {
+        "model": "executable",
+        "manifest_declared": "permissions.yaml",
+        "source": "declared",
+        "network": "see-manifest",
+        "shell": null,
+        "filesystem_writes": null,
+        "network_evidence": [],
+        "shell_evidence": [
+          "scripts\\proof_gate.py",
+          "scripts\\test_proof_gate.py"
+        ],
+        "declared_external_sources": [
+          "https://alistairmavin.com/ears/",
+          "https://claude.ai/share/33e7432f-0d4a-4f8a-8e5a-6d7237efef02",
+          "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md",
+          "https://github.com/microsoft/playwright/blob/main/packages/playwright-test/package.json",
+          "https://playwright.dev/docs/test-annotations",
+          "https://playwright.dev/docs/test-reporters",
+          "https://scrumguides.org/scrum-guide.html",
+          "https://scrumguides.org/scrum-guide.html#commitment-definition-of-done"
         ]
       },
       "layers": [
@@ -612,7 +678,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "MEDIUM",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -620,15 +686,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "valid ed25519 over digest (identity self-asserted)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 9,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -686,6 +752,80 @@
       ],
       "grades": {
         "integrity": "STRONG",
+        "authorship": "STRONG",
+        "capability": "MEDIUM",
+        "content_provenance": "UNVERIFIED",
+        "vouching": "ABSENT",
+        "freshness": "MEDIUM"
+      },
+      "notes": {
+        "integrity": "digest matches live bundle",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
+        "capability": "permission manifest declared (enforce in sandbox)",
+        "content_provenance": "n/a for executable skills",
+        "vouching": "0 attestation(s) bound to this digest",
+        "freshness": "not expired"
+      },
+      "trust_score": 10,
+      "reachable": 13,
+      "rarity": "rare",
+      "art": {
+        "svg": "CARD.svg",
+        "hero": null
+      }
+    },
+    {
+      "skill": "reverse-engineering",
+      "bucket": "engineering",
+      "domain": "Reverse Engineering",
+      "title": "reverse-engineering",
+      "description": "Reverse engineer opaque software toward a stated goal, from console ROMs and disc images to installed PC and mobile games, native or managed binaries, firmware, file and save formats, network...",
+      "risk_tier": "executable-L1",
+      "target_digest": "sha256:27d3fc26d75d22b843d47fb1df759d3d7c65180a8a8f77c504508435c6b4eed0",
+      "identity": "did:web:saschb2b.com",
+      "expires": "2027-10-17",
+      "capability": {
+        "model": "executable",
+        "manifest_declared": "permissions.yaml",
+        "source": "declared",
+        "network": "see-manifest",
+        "shell": null,
+        "filesystem_writes": null,
+        "network_evidence": [],
+        "shell_evidence": [],
+        "declared_external_sources": [
+          "https://arxiv.org/abs/2609.05370",
+          "https://github.com/2389-research/binary-re",
+          "https://github.com/2akouwu/reverify",
+          "https://github.com/banteg/bn",
+          "https://github.com/cdlewis/snowboardkids2-decomp",
+          "https://github.com/cyberkaida/reverse-engineering-assistant",
+          "https://github.com/gadievron/raptor",
+          "https://github.com/gl0bal01/malware-analysis-claude-skills",
+          "https://github.com/i12bp8/decomp.wtf",
+          "https://github.com/itsgrimetime/melee-decomp",
+          "https://github.com/morluto/rea",
+          "https://github.com/mrexodia/ida-pro-mcp",
+          "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless",
+          "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/blob/main/.claude/skills/playtest-loop/lessons.md",
+          "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/blob/main/AGENTS.md",
+          "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/blob/main/CHANGELOG.md",
+          "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/blob/main/docs/DEVTOOLS.md",
+          "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/blob/main/docs/EMULATION.md",
+          "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/blob/main/docs/FIDELITY.md",
+          "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/blob/main/docs/MULTIROM.md"
+        ]
+      },
+      "layers": [
+        "integrity",
+        "authorship",
+        "capability",
+        "content_provenance",
+        "vouching",
+        "freshness"
+      ],
+      "grades": {
+        "integrity": "STRONG",
         "authorship": "ABSENT",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
@@ -703,6 +843,80 @@
       "trust_score": 7,
       "reachable": 13,
       "rarity": "uncommon",
+      "art": {
+        "svg": "CARD.svg",
+        "hero": null
+      }
+    },
+    {
+      "skill": "storybook-pentest",
+      "bucket": "engineering",
+      "domain": "AI & Agents",
+      "title": "storybook-pentest",
+      "description": "Pentest Storybook components two ways. Whether they break under stress, and whether they actually do their job well. Test one story, a component group, or the whole Storybook, and write every finding...",
+      "risk_tier": "executable-L1",
+      "target_digest": "sha256:6e2f7d1c6e71701943cf2c6614676e74f300104624cde596ebec598f270ef72c",
+      "identity": "did:web:saschb2b.com",
+      "expires": "2027-08-11",
+      "capability": {
+        "model": "executable",
+        "manifest_declared": "permissions.yaml",
+        "source": "declared",
+        "network": "see-manifest",
+        "shell": null,
+        "filesystem_writes": null,
+        "network_evidence": [],
+        "shell_evidence": [],
+        "declared_external_sources": [
+          "http://localhost:6006/mcp`;",
+          "https://alphagov.github.io/accessibility-tool-audit/results.html",
+          "https://bitsofco.de/styling-broken-images/",
+          "https://blog.logrocket.com/ux-design/all-accessible-touch-target-sizes/",
+          "https://carbondesignsystem.com/patterns/disabled-states/",
+          "https://codeofmatt.com/beware-the-edge-cases-of-time/",
+          "https://codepen.io/MadLittleMods/pen/dZMeXN",
+          "https://defensivecss.dev/",
+          "https://dequeuniversity.com/resources/wcag2.1/1.4.12-text-spacing",
+          "https://design-system.service.gov.uk/accessibility/accessibility-strategy/",
+          "https://design-system.service.gov.uk/components/error-message/",
+          "https://design.google/library/material-design-dark-theme",
+          "https://designsystem.digital.gov/components/modal/accessibility-tests/",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat",
+          "https://docs.defectdojo.com/triage_findings/findings_workflows/finding_status_definitions/",
+          "https://docs.deque.com/devtools-for-web/4/en/glossary/",
+          "https://github.blog/engineering/user-experience/how-to-make-storybook-interactions-respect-user-motion-preferences/",
+          "https://github.com/GoogleChrome/lighthouse/blob/main/docs/understanding-results.md",
+          "https://github.com/dequelabs/axe-core/blob/develop/doc/API.md",
+          "https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md"
+        ]
+      },
+      "layers": [
+        "integrity",
+        "authorship",
+        "capability",
+        "content_provenance",
+        "vouching",
+        "freshness"
+      ],
+      "grades": {
+        "integrity": "STRONG",
+        "authorship": "STRONG",
+        "capability": "MEDIUM",
+        "content_provenance": "UNVERIFIED",
+        "vouching": "ABSENT",
+        "freshness": "MEDIUM"
+      },
+      "notes": {
+        "integrity": "digest matches live bundle",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
+        "capability": "permission manifest declared (enforce in sandbox)",
+        "content_provenance": "n/a for executable skills",
+        "vouching": "0 attestation(s) bound to this digest",
+        "freshness": "not expired"
+      },
+      "trust_score": 10,
+      "reachable": 13,
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -760,7 +974,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -768,15 +982,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -834,7 +1048,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -842,15 +1056,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -889,7 +1103,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "MEDIUM",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -897,13 +1111,13 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "sigstore signature recorded; install cosign to re-verify",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 9,
+      "trust_score": 10,
       "reachable": 13,
       "rarity": "rare",
       "art": {
@@ -946,7 +1160,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -954,15 +1168,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -1020,7 +1234,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -1028,15 +1242,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -1075,7 +1289,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "MEDIUM",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -1083,13 +1297,13 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "sigstore signature recorded; install cosign to re-verify",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 9,
+      "trust_score": 10,
       "reachable": 13,
       "rarity": "rare",
       "art": {
@@ -1128,7 +1342,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "MEDIUM",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -1136,13 +1350,13 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "sigstore signature recorded; install cosign to re-verify",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 9,
+      "trust_score": 10,
       "reachable": 13,
       "rarity": "rare",
       "art": {
@@ -1189,7 +1403,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -1197,15 +1411,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -1244,7 +1458,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -1252,15 +1466,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -1271,11 +1485,11 @@
       "bucket": "productivity",
       "domain": "Game",
       "title": "game-design",
-      "description": "Analyze, design, critique, balance, and rework video game mechanics, systems, and interface, grounded in a cross-game pattern catalog and design frameworks (MDA, core loops, flow, motivation, game...",
+      "description": "Analyze, design, critique, balance, and rework video game mechanics, systems, and interface, grounded in a cross-game pattern catalog and design frameworks (MDA, core loops, flow, game feel...",
       "risk_tier": "executable-L1",
-      "target_digest": "sha256:f828eb665e7f958084e3c0948734ebe1bcccad2a6e23190980b12758107c7b4b",
+      "target_digest": "sha256:8e08e58cca9d7ce53da6f09a5d59931cd9644699b1f622cdfc83a0f6ccfd1889",
       "identity": "did:web:saschb2b.com",
-      "expires": "2027-07-27",
+      "expires": "2027-08-21",
       "capability": {
         "model": "executable",
         "manifest_declared": "permissions.yaml",
@@ -1288,6 +1502,7 @@
         "declared_external_sources": [
           "http://algorithmancy.8kindsoffun.com/",
           "http://mycours.es/gamedesign2014/files/2014/10/Game-Feel-Steve-Swink-chapter-1.pdf",
+          "http://technicalgamedesign.blogspot.com/2011/04/pillars.html",
           "https://accessible.games/accessible-player-experiences/",
           "https://archive.org/details/sequelitis-mega-man-classic-vs.-mega-man-x",
           "https://books.google.com/books/about/Game_Mechanics.html?id=_Azio0txIdAC",
@@ -1304,8 +1519,7 @@
           "https://gameaccessibilityguidelines.com/",
           "https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured/",
           "https://gameaccessibilityguidelines.com/avoid-flickering-images-and-repetitive-patterns/",
-          "https://gameaccessibilityguidelines.com/use-an-easily-readable-default-font-size/",
-          "https://gamebalanceconcepts.wordpress.com/2010/07/21/level-3-transitive-mechanics-and-cost-curves/"
+          "https://gameaccessibilityguidelines.com/use-an-easily-readable-default-font-size/"
         ]
       },
       "layers": [
@@ -1318,7 +1532,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -1326,15 +1540,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -1392,7 +1606,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "ABSENT",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -1400,15 +1614,15 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "card is unsigned",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 7,
+      "trust_score": 10,
       "reachable": 13,
-      "rarity": "uncommon",
+      "rarity": "rare",
       "art": {
         "svg": "CARD.svg",
         "hero": null
@@ -1447,7 +1661,7 @@
       ],
       "grades": {
         "integrity": "STRONG",
-        "authorship": "MEDIUM",
+        "authorship": "STRONG",
         "capability": "MEDIUM",
         "content_provenance": "UNVERIFIED",
         "vouching": "ABSENT",
@@ -1455,13 +1669,13 @@
       },
       "notes": {
         "integrity": "digest matches live bundle",
-        "authorship": "sigstore signature recorded; install cosign to re-verify",
+        "authorship": "sigstore + rekor, cosign verify-blob OK; signer not pinned (pass --cert-identity to assert who)",
         "capability": "permission manifest declared (enforce in sandbox)",
         "content_provenance": "n/a for executable skills",
         "vouching": "0 attestation(s) bound to this digest",
         "freshness": "not expired"
       },
-      "trust_score": 9,
+      "trust_score": 10,
       "reachable": 13,
       "rarity": "rare",
       "art": {

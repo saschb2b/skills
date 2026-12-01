@@ -37,7 +37,7 @@ v7 removed the Rust query engine: the client is a pure-TypeScript, ESM runtime t
 The SQL-first, codegen-free alternative is [Drizzle](drizzle.md).
 
 ## Agent skills
-Prisma publishes official agent skills (`npx skills add prisma/skills`, currently Prisma 7 oriented), AI docs (prisma.io/docs/ai), and an MCP server. The v8 CLI installs its own skills with `npx prisma skills sync`. Prefer the official skill matching your major.
+Prisma publishes official agent skills (`npx skills add prisma/skills`, including `prisma-cli`, `prisma-client-api`, and `prisma-upgrade-v7`, plus v8 setup and upgrade skills), AI docs (prisma.io/docs/ai), and an MCP server. The v8 CLI installs its own skills with `npx prisma skills sync`. Prefer the official skill matching your major.
 
 ## Sources
 - https://www.prisma.io/docs/orm/release-status
@@ -45,3 +45,4 @@ Prisma publishes official agent skills (`npx skills add prisma/skills`, currentl
 - https://github.com/prisma/orm
 - https://www.prisma.io/blog/announcing-prisma-orm-7-0-0
 - https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7
+- https://www.prisma.io/blog/the-next-evolution-of-prisma-orm

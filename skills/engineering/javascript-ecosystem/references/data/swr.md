@@ -36,4 +36,5 @@ The heavier server-cache alternative is [tanstack-query.md](./tanstack-query.md)
 ## Sources
 - https://swr.vercel.app/docs/api
 - https://swr.vercel.app/blog/swr-v2
+- https://github.com/vercel/swr/releases
 - https://github.com/vercel/swr/releases/tag/v2.5.0

@@ -41,4 +41,5 @@ shadcn/ui ships first-party agent skills (`npx skills add shadcn/ui`) that know 
 
 ## Sources
 - https://ui.shadcn.com/docs/changelog (entries 2026-03 CLI v4, 2026-07 Base UI as the Default, 2026-07 React Aria, 2026-09 cn)
+- https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default
 - https://ui.shadcn.com/docs/tailwind-v4

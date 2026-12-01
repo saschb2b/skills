@@ -7,6 +7,8 @@ generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 ---
 # React Compiler rules (full teachable reference)
 
+**Verified 2026-12-01** against react.dev/reference/eslint-plugin-react-hooks and the published `eslint-plugin-react-hooks` 7.1.1 package.
+
 Self-contained reference for enabling the React Compiler safely, so this skill teaches the whole thing without any other skill installed. The standalone **react-compiler** skill is an optional deeper dive on the same material.
 
 ## Strict lint config

@@ -37,6 +37,9 @@ Node strips TypeScript types natively, by default, and as a stable feature, so `
 - `require(esm)` throws if the target uses top-level await; fall back to dynamic `import()`.
 - Node 26 removed `http.Server.prototype.writeHeader()` (use `writeHead()`) and the legacy `_stream_*` modules.
 
+## Companion
+[TypeScript](./typescript.md) covers the type layer and tsconfig flags behind the type stripping Node now does natively, and the [package manager notes](./package-managers.md) cover the npm version each Node release bundles and the Corepack replacement.
+
 ## Sources
 - https://nodejs.org/api/typescript.html
 - https://nodejs.org/en/blog/release/v26.0.0

@@ -20,7 +20,7 @@ Orval still defaults to generating named hooks, but it is now configurable: you 
 | Assuming Orval can only emit `useGetPets` named hooks | Opt into the options pattern via the `query` config and `queryOptions` |
 | `useQuery: true` everywhere | `useQuery: false` to suppress the hook and consume `queryOptions`/`queryKey` directly |
 | Coupling the client to the query output | `httpClient: 'fetch'` (or axios) chosen separately from `client: 'react-query'` |
-| One giant generated file | `mode: 'tags-split'` so hooks, schemas, and zod land in separate modules |
+| One giant generated file | `mode: 'tags-split'` so hooks, schemas, and zod land in separate modules (or `tags-operations` / `tags-operations-split` for one file per operation) |
 | A separate validation tool | Orval's `zod` output |
 
 ## Gotchas
@@ -29,12 +29,13 @@ Orval still defaults to generating named hooks, but it is now configurable: you 
 - For React Query v5, ensure the output targets v5 (suspense and infinite signatures differ from v4).
 - The query-block flag is `useInfinite` (not `useInfiniteQuery`); `mock: true` now emits both MSW and Faker; v8 is ESM-only (Node 22.18+).
 - Since 8.22 Orval refuses external `$ref`s (other files or URLs) by default for security. Allow trusted documents with `input.parserOptions.externalRefs.allow: ['./schemas/pet.yaml']`; `['*']` restores the old behavior but lets a spec read arbitrary files and URLs.
+- The `zod` output's `override.zod.version` defaults to `'auto'` (inferred from the installed `zod`, falling back to v4); pin `3` or `4` if a monorepo resolves the wrong one.
 - `includeZodSchemaInArguments` is deprecated in favor of `includeSchemaInArguments` (8.49).
 
 ## Companion
 Setup for the alternatives is inlined in [setup.md](./setup.md). The standalone **codegen-api** skill is an optional deeper dive on choosing between Orval, Hey API, and openapi-fetch.
 
 ## Sources
-- https://orval.dev/reference/configuration/output
+- https://orval.dev/docs/reference/configuration/output
 - https://orval.dev/docs/reference/configuration/input
 - https://github.com/orval-labs/orval/releases

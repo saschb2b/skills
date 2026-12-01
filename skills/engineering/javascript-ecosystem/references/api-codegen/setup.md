@@ -7,6 +7,8 @@ generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 ---
 # API codegen setup (full teachable reference)
 
+**Verified 2026-12-01.**
+
 Self-contained setup for the api-codegen tools, so this skill teaches the whole workflow without any other skill installed. The standalone **codegen-api** skill is an optional deeper dive on the same material.
 
 ## Hey API (REST to TanStack Query)
@@ -49,7 +51,7 @@ const addPet = useMutation({ ...addPetMutation() });
 addPet.mutate({ body: { name: "Kitty" } });
 ```
 
-Suffixes are `Options`, `QueryKey`, `InfiniteOptions`, `Mutation` (each has `.name`/`.case` overrides). Runtime validation is wired through the SDK plugin's `validator` option (`validator: true` / `'zod'` / `{ request: 'zod' }`), backed by the `zod` plugin, not by importing schemas by hand. The SDK emits tree-shakeable flat functions; the old `DefaultService` class output is gone.
+Suffixes are `Options`, `QueryKey`, `InfiniteOptions`, `InfiniteQueryKey`, `Mutation` (each has `.name`/`.case` overrides), and the plugin has sibling packages for Vue, Angular, Svelte, Solid, and Preact. Runtime validation is wired through the SDK plugin's `validator` option (`validator: true` / `'zod'` / `{ request: 'zod' }`), backed by the `zod` plugin, not by importing schemas by hand. The SDK emits tree-shakeable flat functions; the old `DefaultService` class output is gone.
 
 ## Orval (REST, hooks-first but options-capable)
 
@@ -83,7 +85,7 @@ output: {
 },
 ```
 
-The flag is `useInfinite`, not `useInfiniteQuery`. Emit Zod with a separate output target set to `client: "zod"`. v8 notes: `httpClient` now defaults to `fetch`; external `$ref`s are refused unless listed in `input.parserOptions.externalRefs.allow` (since 8.22); mock config moved to a `generators` array (`mock: { generators: [{ type: "msw" }, { type: "faker" }] }`) and `mock: true` emits both MSW and Faker; non-GET query keys are namespaced by verb (`["POST", "/pets", body]`); Orval is ESM-only and needs Node 22.18+.
+The flag is `useInfinite`, not `useInfiniteQuery`. Emit Zod with a separate output target set to `client: "zod"`; `override.zod.version` defaults to `'auto'` (inferred from the installed `zod`, falling back to v4), so set `3` or `4` explicitly if detection guesses wrong. v8 notes: `httpClient` now defaults to `fetch`; external `$ref`s are refused unless listed in `input.parserOptions.externalRefs.allow` (since 8.22); mock config moved to a `generators` array (`mock: { generators: [{ type: "msw" }, { type: "faker" }] }`) and `mock: true` emits both MSW and Faker; non-GET query keys are namespaced by verb (`["POST", "/pets", body]`); Orval is ESM-only and needs Node 22.18+.
 
 ## openapi-typescript + openapi-fetch + openapi-react-query (REST, no generated hooks)
 
@@ -110,7 +112,7 @@ const { data: pet } = $api.useQuery("get", "/pets/{petId}", { params: { path: { 
 $api.useMutation("patch", "/pets").mutate({ body: { name: "Kitty" } });
 ```
 
-Gotchas: the `<paths>` generic goes on `createFetchClient`, not on openapi-react-query's `createClient`. Results are a `{ data, error }` discriminated union, so narrow on which is present instead of using try/catch. `openapi-react-query` needs `@tanstack/react-query` v5 as a peer. The three packages version independently (fetch and react-query are still 0.x).
+Gotchas: the `<paths>` generic goes on `createFetchClient`, not on openapi-react-query's `createClient`. Results are a `{ data, error }` discriminated union, so narrow on which is present instead of using try/catch. `openapi-react-query` needs `@tanstack/react-query` v5 as a peer. The three packages version independently (fetch and react-query are still 0.x), and since Dec 2025 the maintainers keep `openapi-fetch` and `openapi-react-query` in maintenance mode to focus on `openapi-typescript` and its 8.0 roadmap, so expect no new features.
 
 ## graphql-codegen client preset (Apollo / urql)
 
@@ -134,6 +136,8 @@ export default config;
 ```
 
 For TanStack Query plus a custom fetch wrapper, add `config.documentMode: "string"` so the codegen emits `TypedDocumentString`. cli 8 / client-preset 7 need Node 22.18+ and `graphql` 16 or 17; for ESM output set `importExtension: ".js"` (the old `emitLegacyCommonJSImports` flag is removed).
+
+Coming from client-preset 5, the 6.0 line changed the emitted types, so follow the migration guide. Nullable result fields are no longer optional (except under `@defer`/`@skip`/`@include`), unmapped scalars are `unknown` rather than `any`, `__typename` is emitted only when selected, and persisted-document hashes default to SHA-256.
 
 > CRITICAL. `documentMode: "string"` paired with Apollo or urql types all results as `any`. Those clients want the AST default. Only use `"string"` with TanStack Query and a custom fetch wrapper. (Apollo also recommends `typescript-operations` + `typed-document-node` over this preset; see `graphql-codegen.md`.)
 

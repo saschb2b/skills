@@ -33,12 +33,14 @@ Vitest is the default test runner for Vite-based projects, having displaced Jest
 - Browser locators are exact and case-sensitive by default (`browser.locators.exact: true`); browser automocks return `undefined` unless `{ spy: true }`.
 - Reports and artifacts land under one `.vitest/` directory; `json` and `junit` reporters write files, not stdout.
 - `vi.restoreAllMocks()` only undoes `vi.spyOn` (since v4); use `vi.resetAllMocks()` for `vi.fn()` state.
+- Test tags (4.1+) group and filter tests, and `--detect-async-leaks` (4.1+) reports async work a test leaves running.
 - Vitest auto-selects the `minimal` reporter (alias `agent`) when it detects an AI coding agent. 5.1 adds `--since-last-run` and `--last-failed` for agent edit loops.
 
 ## Companion
 Vite paradigm notes in [../tooling/vite.md](../tooling/vite.md). Component assertions in [testing-library.md](./testing-library.md).
 
 ## Sources
+- https://vitest.dev/blog/vitest-4-1
 - https://vitest.dev/blog/vitest-5
 - https://vitest.dev/blog/vitest-5-1
 - https://vitest.dev/guide/migration.html

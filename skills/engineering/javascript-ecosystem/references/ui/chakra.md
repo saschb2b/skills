@@ -24,7 +24,7 @@ v3 is a complete rewrite. Styling moved off Emotion onto a Panda-style engine, c
 | `@chakra-ui/react@2` | `@chakra-ui/react@3` and the v3 snippets/CLI |
 
 ## Gotchas
-- v3 is a hard break from v2. Nearly everything changed (deps, props, config schema, some token names). An official v2 to v3 codemod exists.
+- v3 is a hard break from v2. Nearly everything changed (deps, props, config schema, some token names). The official codemod (`npx @chakra-ui/codemod upgrade`, `--dry` to preview) automates most of the v2 to v3 migration.
 - v3 supports RSC and Next.js out of the box, unlike the v2 Emotion runtime.
 - Park UI (Ark UI + Panda CSS) is a sibling project whose patterns rhyme with v3. Do not conflate the two.
 - The 3.x minors keep adding components (for example `Command` in 3.38) and changing some rendered elements for accessibility (`Popover.Title` now renders an `h2`). Check the installed minor before relying on a newer part.

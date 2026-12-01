@@ -24,6 +24,7 @@ Installs are locked down by default (pnpm and npm 12 block dependency install sc
 | git or tarball-URL deps anywhere in the tree | npm 12 `allow-git` / `allow-remote` default `none`; pnpm `blockExoticSubdeps: true` limits them to direct deps |
 | `npm-shrinkwrap.json`, `npm adduser`, `npm star` | `package-lock.json` (or `bundleDependencies`), `npm login`; the others are removed in npm 12 |
 | `npm i -g pnpm` or `corepack enable` | Standalone installer or `pnpm self-update`; pin with `packageManager` or `devEngines.packageManager` (ranges allowed) and pnpm fetches it (`pmOnFail: download`). Node 25+ no longer bundles Corepack (see the [Node.js notes](node.md)) |
+| Adding Changesets to every pnpm workspace | `pnpm change` (12.4+) records change intents in the changesets format, `pnpm version -r` releases them; `pnpm lane` (beta) manages per-package release lanes |
 | Bun as an experimental runtime only | Bun as a drop-in package manager (`bun install`) and test runner (`bun test`) |
 | Reaching for Jest or Vitest reflexively in Bun projects | `bun test` (Jest-compatible; 1.4 adds `--parallel`, `--shard=M/N`, `--changed`) |
 | Prettier and `tsc --noEmit` in Bun projects | `bun fmt` (Prettier-compatible, reads Prettier config) and `bun check` (a typescript-go port, check-only) |
@@ -34,7 +35,11 @@ Installs are locked down by default (pnpm and npm 12 block dependency install sc
 - pnpm 12 is a native executable that needs no Node.js after install; pnpm 11 needs Node 22+. pnpm 12 drops `--frozen-lockfile false` (use `--no-frozen-lockfile`) and errors on unknown `pnpm-workspace.yaml` keys when the pinned pnpm version matches.
 - npm 12 runs only on Node `^22.22.2 || ^24.15.0 || >=26`; `npm view --json` now always returns an array, and `npm init` no longer defaults the license to ISC.
 - Bun's lockfile is text (`bun.lock`), not the old binary `bun.lockb`. Bun 1.4 auto-trusts install scripts only for npm-registry packages; `github:`/`file:` deps must be listed in `trustedDependencies`. The faster isolated linker is opt-in (`[install] linker = "isolated"` in `bunfig.toml`).
+- Yarn 1 "classic" is frozen; the maintained line is Berry (4.x). Do not start new projects on Yarn 1.
 - `bun check` type-checks only (no JS or `.d.ts` emit, no language server); keep `tsc` for declaration output.
+
+## Companion
+[Node.js](./node.md) covers the runtime whose releases bundle npm and no longer ship Corepack.
 
 ## Sources
 - https://pnpm.io/blog/releases/12.0
@@ -42,6 +47,7 @@ Installs are locked down by default (pnpm and npm 12 block dependency install sc
 - https://pnpm.io/settings/build
 - https://pnpm.io/settings/dependency-resolution
 - https://pnpm.io/installation
+- https://pnpm.io/cli/change
 - https://github.com/npm/cli/releases/tag/v12.0.0
 - https://bun.com/blog/bun-v1.4
 - https://bun.com/blog/release-notes/bun-v1.4.3

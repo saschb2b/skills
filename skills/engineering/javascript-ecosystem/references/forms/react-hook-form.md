@@ -21,11 +21,13 @@ Still on the v7 major and actively maintained (a v8 beta is in flight). The curr
 | Hand-rolled inline validation rules for complex schemas | A resolver (`useForm({ resolver: zodResolver(schema) })`) |
 | `<Controller>` for every input | Native inputs uncontrolled; `<Controller>` for controlled libraries (MUI, RN) |
 | Reaching for v8 in production | Stay on v7.92 (v8 is beta) |
+| Hand-rolling array field wiring around `useFieldArray` | The `<FieldArray control name render />` component (7.81+) |
 | Assuming the resolvers major tracks RHF's major | `@hookform/resolvers` 7.x still targets RHF `^7.55.0`; its 6.0 and 7.0 majors only broke the effect-ts and typebox resolvers |
 
 ## Gotchas
 - `@hookform/resolvers` 6.0 requires `effect@^4` for the effect-ts resolver; 7.0 moves the typebox resolver to the `typebox` 1.x package (not `@sinclair/typebox`). `zodResolver` accepts Zod `^3.25` or `^4`.
-- v8 beta renames and removes APIs (`useFieldArray` id is `key`, `keyName` removed, `watch(callback)` replaced by `subscribe()`, `any` to `unknown` in public types); do not apply v8 docs to the stable v7 line.
+- v8 beta renames and removes APIs (`useFieldArray` id is `key`, `keyName` removed, `<Watch />` takes `name` instead of `names`, `watch(callback)` replaced by `subscribe()`, `any` to `unknown` in public types); do not apply v8 docs to the stable v7 line.
+- `setValue` accepts an opt-in `delayError` (milliseconds, 7.82+) to debounce validation error updates alongside `shouldValidate`.
 - 7.77 added security hardening against prototype-path traversal; bump if you are on an older 7.x.
 
 ## Companion

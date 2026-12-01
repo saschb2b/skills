@@ -24,6 +24,7 @@ Flat config (`eslint.config.js`) became the default in v9 and is the only config
 | `--no-eslintrc`, `--env`, `ESLINT_USE_FLAT_CONFIG` | Gone in v10; there is nothing to opt out of |
 | `context.getFilename()` / `getSourceCode()` in custom rules | `context.filename` / `context.sourceCode` (methods removed in v10) |
 | Separate linters for JSON, Markdown, CSS, shell | `@eslint/json`, `@eslint/markdown`, `@eslint/css`, `@eslint/shell` language plugins |
+| Staying on ESLint v9 | v10 (v9 reached end of life on 2026-08-06 and gets no fixes) |
 | Hand-rewriting an old config | `npx @eslint/migrate-config .eslintrc.json` |
 
 ## Gotchas

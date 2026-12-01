@@ -36,13 +36,14 @@ Astro 5 replaced legacy content collections with the Content Layer API (pluggabl
 - Upgrade with `npx @astrojs/upgrade` so official integrations move with `astro`.
 
 ## Companion
-Astro builds on [Vite](../tooling/vite.md), and its islands host components from UI frameworks such as [React](../frameworks/react.md), [Vue](../frameworks/vue.md), and [Svelte](../frameworks/svelte.md).
+Astro builds on [Vite](../tooling/vite.md), and its islands host components from UI frameworks such as [React](../frameworks/react.md), [Vue](../frameworks/vue.md), and [Svelte](../frameworks/svelte.md). [Next.js](./nextjs.md) is the React-first alternative when the site is app-shaped rather than content-shaped, and [SvelteKit](./sveltekit.md) is the comparable choice in the Svelte ecosystem.
 
 ## Agent skills
 Astro ships an official Docs MCP server at `https://mcp.docs.astro.build/mcp` (Streamable HTTP). Prefer it for agent context. `astro dev --background` (with `astro dev status`, `stop`, `logs`) runs the dev server as a managed process and turns on automatically when Astro detects an agent.
 
 ## Sources
 - https://astro.build/blog/astro-5/
+- https://astro.build/blog/astro-6/
 - https://astro.build/blog/astro-7
 - https://astro.build/blog/astro-740/
 - https://docs.astro.build/en/guides/upgrade-to/v7/

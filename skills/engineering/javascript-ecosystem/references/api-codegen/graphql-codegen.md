@@ -29,6 +29,7 @@ The client preset is the official recommended path. You write operations inline 
 - The fragment unmask function is named `useFragment()` by default but is not a React hook and ignores the rules of hooks. Set `fragmentMasking: { unmaskFunctionName: 'getFragmentData' }` so ESLint's rules-of-hooks does not flag it.
 - Exclude the generated dir from the `documents` glob (`'!src/gql/**/*'`), or codegen processes its own output and you hit circular dependencies. Import `graphql()` from the generated `./gql`, not from a client library. Persisted/trusted queries are a one-line `persistedDocuments: true`.
 - cli 8 / client-preset 7 require Node 22.18+ and `graphql` 16 or 17 (14 and 15 dropped). `emitLegacyCommonJSImports` is removed; set `importExtension: '.js'` instead. The upgraded code-file loader now also picks up `#graphql`-marked template literals; set `pluckConfig: { gqlHashComment: '' }` if that finds unwanted documents.
+- Upgrading from client-preset 5 is not drop-in: 6.0 changed the generated types. A nullable result field is no longer optional (except under `@defer`/`@skip`/`@include`), unmapped custom scalars are `unknown` instead of `any`, `__typename` appears only when selected (Apollo users can restore it with `nonOptionalTypename`/`skipTypeNameForRoot`), and persisted-document hashes default to SHA-256. The migration guide is in Sources.
 - For a zero-build alternative, gql.tada infers the same `TypedDocumentNode` with no codegen step.
 
 ## Companion
@@ -36,5 +37,6 @@ Full setup, the three-layer fragment-masking example, and the gql.tada path are 
 
 ## Sources
 - https://the-guild.dev/graphql/codegen/plugins/presets/preset-client
+- https://the-guild.dev/graphql/codegen/docs/migration/operations-and-client-preset-from-5-0
 - https://www.apollographql.com/docs/react/development-testing/graphql-codegen
 - https://github.com/dotansimha/graphql-code-generator/blob/master/packages/presets/client/CHANGELOG.md

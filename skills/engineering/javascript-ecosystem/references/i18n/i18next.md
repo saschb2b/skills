@@ -19,7 +19,7 @@ i18next is now TypeScript-first. Module augmentation gives compile-time key vali
 | --- | --- |
 | Plain untyped string keys | Module augmentation (`declare module 'i18next'` with `CustomTypeOptions`) |
 | `withTranslation()` HOC / `NamespacesConsumer` | The `useTranslation()` hook |
-| `t('deeply.nested.key')` as the only option on huge catalogs | The Selector API `t($ => $.deeply.nested.key)` |
+| `t('deeply.nested.key')` as the only option on huge catalogs | The Selector API `t($ => $.deeply.nested.key)`, opted in via `enableSelector` |
 | Custom `interpolation: { format }` | `i18next.services.formatter.add(...)` (old format removed in v26) |
 | Omitting `fallbackLng` and relying on `'dev'` | Set `fallbackLng` to your source language explicitly (default is `false` since v27) |
 | `getResource('en.translation.key')` dotted form | `getResource('en', 'translation', 'key')` (dotted form throws `TypeError` in v27) |
@@ -29,6 +29,7 @@ i18next is now TypeScript-first. Module augmentation gives compile-time key vali
 | `react-i18next/icu.macro` Babel macro | Write `IcuTrans` directly (macro removed in react-i18next 18) |
 
 ## Gotchas
+- The Selector API stays opt-in and string keys stay first-class. `enableSelector` in `CustomTypeOptions` takes `true`, `'optimize'` (very large catalogs, avoids type-check slowdowns and OOMs), or `'strict'` (since 26.1, every path must start with an explicit namespace segment). Migrate large codebases with `@i18next-selector/codemod`.
 - v27 `returnEmptyString: false` means `''` values (which i18next-cli writes for untranslated keys) now fall back instead of rendering blank. Set `returnEmptyString: true` in `init()` and `CustomTypeOptions` to keep v26 behavior.
 - v27 `strictInterpolationChecks: true` makes `t()` require every `{{var}}`; expect new type errors on upgrade.
 - v27 language codes without a region are canonically cased (`'EN'` becomes `'en'`); `/` is no longer HTML-escaped, so update snapshots containing `&#x2F;`.

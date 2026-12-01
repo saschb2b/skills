@@ -22,6 +22,7 @@ Biome is the maintained successor to Rome, a single Rust binary that does both l
 | `"linter": { "rules": { "recommended": true } }` | `"linter": { "rules": { "preset": "recommended" } }` (`"all"` / `"none"`; `recommended` is deprecated) |
 | "Biome cannot do type-aware rules" | Type-aware rules such as `noMisusedPromises` (no `tsc` required) |
 | "Biome has no plugin system" | GritQL plugins, plus JS/TS plugins via `@biomejs/runtime/plugin` (2.6, developer preview) |
+| "Biome is JS/TS only" | Also CSS, JSON, GraphQL, and HTML (with a11y rules), plus Vue, Svelte, and Astro files |
 | Stylelint and Prettier for CSS, SCSS, Markdown, YAML | Biome formats SCSS, Markdown, and YAML; `biome migrate stylelint --write` converts Stylelint config |
 | `.prettierrc` plus ESLint config sprawl | A single `biome.json`; share configs and plugins via a package's `biome-manifest.json` |
 | Guessing what an `extends` chain resolved to | `biome inspect config` (also `inspect plugins`, `inspect file`) |
@@ -31,6 +32,9 @@ Biome is the maintained successor to Rome, a single Rust binary that does both l
 - JavaScript plugins are a developer preview that can break even in patch releases, and the GritQL plugin APIs still evolve across 2.x minors. Pin an exact version and test.
 - `--watch` (2.5+) on `lint`/`format`/`check` is read-only; `--write` and `--fix` are unavailable in watch mode.
 - Pin the `$schema` URL to the installed version (`https://biomejs.dev/schemas/<version>/schema.json`) or use `./node_modules/@biomejs/biome/configuration_schema.json`; run `biome migrate` after upgrading.
+
+## Companion
+[ESLint](./eslint.md) is the incumbent linter Biome consolidates, and the one to stay on when a needed rule or plugin has no Biome equivalent.
 
 ## Sources
 - https://biomejs.dev/blog/biome-v2-6/

@@ -33,9 +33,10 @@ Cypress is still actively developed (v16 adds native browser networking with HTT
 - Default `keystrokeDelay` dropped from 10 to 0, and `Cypress.config()` can no longer set `viewportWidth`, `viewportHeight`, or `blockHosts` mid-test (it throws).
 - Chromium-family browsers now use native network interception; `forceHttp1` is a deprecated temporary escape hatch.
 - `cy.getByRole` matches native elements by default and yields every match instead of failing on multiples; chain `.filter()` for states like `checked`.
+- TypeScript 7 is supported for spec and support file preprocessing and in the component testing setup wizard (working since 15.19).
 
 ## Companion
-[Playwright](playwright.md) is the default for new e2e suites; Cypress is the runner-up covered here.
+[Playwright](playwright.md) is the default for new e2e suites and the usual migration target from Cypress; Cypress is the runner-up covered here.
 
 ## Agent skills
 First-party Cypress AI Skills live in the open-source `cypress-io/ai-toolkit` (`npx skills add cypress-io/ai-toolkit`): `cypress-author`, `cypress-explain`, `cypress-tap` (live `cypress open` session, 15.21+), `cypress-cloud-cli`, and `cypress-docs`. Free, no Cypress Cloud account needed (except `cypress-cloud-cli`).

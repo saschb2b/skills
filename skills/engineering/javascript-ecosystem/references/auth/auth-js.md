@@ -29,6 +29,7 @@ The project rebranded to Auth.js and split into a framework-agnostic core (`@aut
 - `signIn`/`signOut` are imported from your `auth.ts` (server actions), not only `next-auth/react`.
 - Choose Auth.js mainly to maintain existing v4/v5 codebases, or when you specifically need database-less (JWT-only) sessions. The docs link a "Migrate to Better Auth" guide.
 - v5 requires Next.js 14.0+, and `AUTH_SECRET` is the only required env var.
+- The July 2026 security update patched four advisories (an email check that ran before Unicode normalization, `getToken` throwing on malformed authorization headers, OAuth check cookies not bound to their provider, and v5 middleware failing open on provider config errors). Run at least `next-auth@4.24.15`, `next-auth@5.0.0-beta.32`, or `@auth/core@0.41.3`.
 
 ## Companion
 The recommended successor for new work is [better-auth.md](./better-auth.md).
@@ -37,3 +38,4 @@ The recommended successor for new work is [better-auth.md](./better-auth.md).
 - https://authjs.dev/getting-started/migrating-to-v5
 - https://github.com/nextauthjs/next-auth/discussions/13252
 - https://github.com/nextauthjs/next-auth (README notice)
+- https://better-auth.com/blog/security-update-july-2026

@@ -27,6 +27,7 @@ Fastify 5 is a maintenance-and-modernization major: it requires Node 20+, remove
 - Do not target v6 yet: it is alpha, and its alphas already carry breaking changes (for example failing closed when a response content type is missing from the content map). Stay on v5 until a v6 migration guide ships.
 - The breaking changes are mostly removals of long-deprecated APIs plus an AJV major bump, so migration is usually mechanical. Consult the v5 migration guide.
 - Mismatched v4-era plugins can fail to register against v5.
+- Stay current on 5.x patches: several 5.12.x releases (5.12.2, 5.12.5, 5.12.6, 5.12.8) were security releases.
 - v5 requires a full JSON Schema (with explicit `type`) for `querystring`, `params`, `body`, and `response`; the `jsonShorthand` option was removed.
 - `listen()` takes an object now (`fastify.listen({ port: 3000 })`); the variadic `listen(port, host, cb)` form is gone, and `request.connection` is now `request.socket`.
 

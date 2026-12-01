@@ -26,6 +26,8 @@ TanStack Form reached production-stable v1 with a headless, fully type-safe, fra
 
 ## Gotchas
 - Per-framework adapter versions can drift; pin the adapter for your framework explicitly (`solid-form` 1.33.6 caps `solid-js` at `^1`).
+- Since 1.25 the Start, Remix, and Next.js server bindings ship as separate packages (`@tanstack/react-form-start`, `@tanstack/react-form-remix`, `@tanstack/react-form-nextjs`); the old `@tanstack/react-form/start`, `/remix`, and `/nextjs` subpaths are gone.
+- Newer v1 APIs an older corpus misses: the FormGroup API (1.33) and `withFieldGroup` / `useTypedAppFormContext` from `createFormHook` for composing typed field sets.
 - It is heavier than RHF (around 20 KB gzipped); choose it for type-safety and large dynamic forms, not minimal bundle size.
 - v2 will be ESM-only, require React 18+ and form-level `defaultValues`, and rename or remove many form methods (`useStore` to `useSelector`, `form.store` to `form.atom`, `withForm` removed). Write v1 code that avoids deprecated APIs to ease the jump.
 - It is the common recommended target when migrating off the now-unmaintained Formik.

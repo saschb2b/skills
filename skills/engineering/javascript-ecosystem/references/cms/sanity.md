@@ -23,11 +23,13 @@ The Studio is config-as-code in a single `sanity.config.ts` (no more `sanity.jso
 | Running typegen by hand, config in `sanity-typegen.json` | A `typegen` block in `sanity.cli.ts` with `enabled: true` (regenerates on `sanity dev`/`build`) |
 | `defineConfig` assuming React 18 | React 19.2+ as the Studio peer |
 | Node 18 or 20 for the CLI | Node 22.12+ (required since v6) |
+| `enableLegacySearch` / the `groqLegacy` strategy | `groq2024` search (the v6 default) with wildcards, phrases, and negation |
 | Loose schema object literals | `defineType` / `defineField` / `defineArrayMember` |
 
 ## Gotchas
 - Four majors landed in about 3.5 years (v3 Nov 2022, v4 Jul 2025, v5 Dec 2025, v6 Jun 2026); schemas and plugins are largely source-compatible across the jumps.
 - v6 breaking points: a static `auth.providers` array now replaces the built-in providers (pass a function `(prev) => [...prev, ...]` to append; `auth.mode` is gone), default search moved to `groq2024` (`search.strategy: 'groqLegacy'` restores it; `enableLegacySearch` is removed), Vite 8 renames `build.rollupOptions` to `build.rolldownOptions`, and `@sanity/cli` must be v7+.
+- v6 turns React strict mode on in development, which surfaces existing effect-cleanup bugs in custom components; opt out with `reactStrictMode: false` in `sanity.cli.ts` if it blocks the upgrade.
 - v5 changed TypeGen output casing; regenerate and fix imports after upgrading.
 - TypeGen only types queries it can find as `defineQuery` calls or `groq`-tagged templates with unique names; inline plain-string queries stay silently untyped.
 - `next-sanity` is the recommended bridge for Next.js front ends.
@@ -38,4 +40,5 @@ Next.js paradigm notes for front ends that use the `next-sanity` bridge are in [
 ## Sources
 - https://www.sanity.io/blog/sanity-studio-v6
 - https://www.sanity.io/docs/help/v5-to-v6
+- https://www.sanity.io/docs/changelog
 - https://www.sanity.io/docs/apis-and-sdks/sanity-typegen

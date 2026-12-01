@@ -114,7 +114,7 @@ Picking one: a server-cache library (TanStack Query) for fetched data, a client-
 | Tool | Headline shift | Notes |
 | --- | --- | --- |
 | Vitest | v5 default Vite runner; stable Browser Mode, `clearMocks` on | [vitest.md](./references/testing/vitest.md) |
-| Playwright | The modern e2e default; role locators, auto-wait | [playwright.md](./references/testing/playwright.md) |
+| Playwright | The modern e2e default; role locators, auto-wait, first-party CT | [playwright.md](./references/testing/playwright.md) |
 | Jest | v30, but legacy for new Vite/ESM projects | [jest.md](./references/testing/jest.md) |
 | Testing Library | RTL 16; async `userEvent.setup()`; accessible queries | [testing-library.md](./references/testing/testing-library.md) |
 | Cypress | v16, now runner-up to Playwright for new e2e | [cypress.md](./references/testing/cypress.md) |
@@ -181,7 +181,7 @@ Prefer native Temporal where supported (or via polyfill); date-fns or Day.js as 
 | Hey API | REST SDK + TanStack options factories, not hooks | [hey-api.md](./references/api-codegen/hey-api.md) |
 | GraphQL Codegen | Client preset + `graphql()` document; fragment masking | [graphql-codegen.md](./references/api-codegen/graphql-codegen.md) |
 | Orval | Hooks-first but options-capable (`useQuery: false`) | [orval.md](./references/api-codegen/orval.md) |
-| openapi-fetch | Types-only + `createClient`; `$api.useQuery(...)` | [openapi-fetch.md](./references/api-codegen/openapi-fetch.md) |
+| openapi-fetch | Types-only + `createClient`; `$api.useQuery(...)`; maintenance mode | [openapi-fetch.md](./references/api-codegen/openapi-fetch.md) |
 
 Modern codegens stopped emitting framework-specific named hooks (`useGetPetQuery`). They emit framework-agnostic options factories (REST) and typed documents (GraphQL) that you spread or pass into the data library's own hook (`useQuery({ ...getPetOptions(...) })`, `useQuery(MyDocument)`). For full setup, use the dedicated **codegen-api** skill.
 
@@ -267,7 +267,7 @@ There are no cross-skill file links anywhere, only by-name pointers. The sibling
 
 When a tool ships its own official agent guidance, it is the most authoritative and current source. Load it and prefer it; treat this skill as the cross-ecosystem index that routes you there, not a replacement. Known first-party resources (verified 2026-12-01):
 
-- **Official agent skills** (`npx skills add <repo>`): Angular (`angular/skills`), Next.js (`vercel/next.js`, plus the `AGENTS.md` block `next dev` writes), Prisma (`prisma/skills`), Vercel AI SDK (`vercel/ai`), Expo (`expo/skills`), Better Auth (`better-auth/skills`), Clerk (`clerk/skills`), Svelte (`sveltejs/ai-tools`), shadcn/ui (`shadcn/ui`), Hono (`honojs/skills`), Turborepo (`vercel/turborepo`), Nx (`nrwl/nx-ai-agents-config`), Jotai (`jotaijs/jotai-skills`), Apollo Client (`apollographql/skills`). Some packages ship skills inside the npm tarball instead (TanStack, Redux Toolkit, Solid).
+- **Official agent skills** (`npx skills add <repo>`): Angular (`angular/skills`), Next.js (`vercel/next.js`, plus the `AGENTS.md` block `next dev` writes), Prisma (`prisma/skills`), Vercel AI SDK (`vercel/ai`, including a `migrate-ai-sdk-v6-to-v7` skill), Expo (`expo/skills`), Better Auth (`better-auth/skills`), Clerk (`clerk/skills`), Svelte (`sveltejs/ai-tools`), shadcn/ui (`shadcn/ui`), Hono (`honojs/skills`), Turborepo (`vercel/turborepo`), Nx (`nrwl/nx-ai-agents-config`), Jotai (`jotaijs/jotai-skills`), Apollo Client (`apollographql/skills`). Some packages ship skills inside the npm tarball instead (TanStack, Redux Toolkit, Solid).
 - **Official MCP servers**: Svelte and SvelteKit, Nuxt, Astro, shadcn/ui, Prisma, Clerk, Better Auth, Mantine, Chakra UI, ESLint (`@eslint/mcp`), Storybook (`@storybook/addon-mcp`), Sentry, Playwright (bundled).
 - **`llms.txt` / `llms-full.txt`** (fetch `<docs-site>/llms.txt` for the official docs as agent context): React, Vue, SolidJS, Vite, Bun, Zod, Drizzle, TanStack, React Native, and most of the above. Tailwind and TypeScript do not publish one.
 

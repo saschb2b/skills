@@ -28,6 +28,7 @@ As of v6 everything is unified into the single `react-email` package, so you no 
 ## Gotchas
 - Because `render()` is async, any inline `transport.sendMail({ html: render(...) })` now sends `[object Promise]`. Await it first.
 - The old per-component packages and `@react-email/components` are deprecated and no longer updated (only `@react-email/render`, `@react-email/ui`, and `@react-email/editor` continue); find-and-replace imports to `react-email`.
+- Before 6.9.1 `<Tailwind>` dropped `dark:` and other media-query variants with `tailwindcss` 4.3.3+ (the conditional value was inlined as the base style). Stay at 6.9.1 or newer.
 - The CLI (`email dev`, `email build`, `email export`) needs Node 20.19 or newer since 6.10.
 - Compatibility warnings in `email dev` target Gmail, Apple Mail, Outlook, and Yahoo by default; narrow them with `--clients` or `COMPATIBILITY_EMAIL_CLIENTS`.
 - Output is a plain HTML string; it does not send anything. Pair it with Resend, Nodemailer, or SES.
@@ -37,5 +38,6 @@ Sending via [resend.md](./resend.md) or raw SMTP via [nodemailer.md](./nodemaile
 
 ## Sources
 - https://react.email/docs/changelog
+- https://react.email/docs/getting-started/updating-react-email
 - https://github.com/resend/react-email/releases (react-email 6.0.0 to 6.11.18)
 - https://resend.com/blog/react-email-6

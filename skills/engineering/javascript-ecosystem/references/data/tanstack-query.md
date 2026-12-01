@@ -33,6 +33,7 @@ v5 unified every hook on a single object argument (no positional overloads), and
 - `query.remove()` was removed; use `queryClient.removeQueries()`.
 - `queryClient.query()` defaults to `retry: false`, returns cached data when it is fresh under the given `staleTime`, applies `select`, and rejects on error. It does not accept reactive-only options (`enabled`, `refetchInterval`, `placeholderData`, `throwOnError`).
 - The deprecated imperative methods still work throughout v5 (so older code is not broken), but new code should not reach for them.
+- Adapter majors are numbered per package: `@tanstack/react-query`, `vue-query`, and `query-core` are 5.x, but `@tanstack/svelte-query` is already 6.x stable (Svelte 5 runes) and `@tanstack/solid-query` has a 6.0 rc. Do not port Svelte or Solid v6 APIs into React code, and do not write v6 APIs for React yet.
 - For fetched server data, reach here, not for Redux or Zustand.
 
 ## Sources

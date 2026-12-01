@@ -30,6 +30,7 @@ Nuxt 4 is a stability release that promotes the new `app/` source directory as t
 - Do not mix Nuxt 4 auto-imported h3 helpers with `nuxt/server` helpers in one handler (error `NUXT_E8012`). In `nuxt/server`, `createError` takes `status`/`statusText`, `sendRedirect` returns the response, and headers go on `event.res.headers`.
 - On Nitro 3, Nuxt 4 runs through a `nitroLegacy` compatibility layer; set `nitroLegacy: false` to find code that still depends on it. Route rule patterns differ. Try it on a branch, not in production.
 - Nuxt 4.5 moved to Vite 8 (Rolldown internals). Custom Vite plugins and config may need checking.
+- Experimental SSR streaming (`experimental.ssrStreaming`, 4.5+) sends status and headers with the first byte, so test any logic that modifies the response. Bots still get fully rendered HTML.
 - Node engines for 4.7 are `^22.22.3 || ^24.15.0 || >=26.0.0`.
 - `<NuxtClientFallback>` is deprecated in favor of `<NuxtErrorBoundary retry-on-client>`.
 

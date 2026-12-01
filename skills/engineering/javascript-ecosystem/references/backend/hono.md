@@ -33,10 +33,10 @@ Hono is built directly on Web Standard primitives (the fetch-API `Request`/`Resp
 - For RPC inference, chain routes and export the app type (`type AppType = typeof app`). Breaking the chain degrades inference.
 - Middleware is an onion model; `await next()` placement controls pre and post behavior.
 - The validator and OpenAPI helpers are separate packages from the core `hono`. Read validated data with `c.req.valid('json' | 'form' | 'query')` after `zValidator`.
-- 4.13 changed the Cache Middleware's internal key format (to support the HTTP `QUERY` method via `app.query()`); code that purges cache entries by URL outside the middleware must be updated.
+- 4.13 added first-class HTTP `QUERY` method support (`app.query()`) and a Method Not Allowed middleware (`hono/method-not-allowed`). It also changed the Cache Middleware's internal key format to support `QUERY`; code that purges cache entries by URL outside the middleware must be updated.
 
 ## Companion
-Hono's typed RPC client overlaps with [tRPC](trpc.md); on Node-only services it competes with [Express](express.md) and [Fastify](fastify.md).
+Hono's typed RPC client overlaps with [tRPC](trpc.md); on Node-only services it competes with [Express](express.md) and [Fastify](fastify.md). [Nitro](nitro.md) applies the same deploy-anywhere idea at the server-toolkit layer.
 
 ## Agent skills
 Hono publishes official agent skills (`npx skills add honojs/skills`: `hono`, `hono-jsx`), which use the Hono CLI (`@hono/cli`) for request testing. Prefer them.

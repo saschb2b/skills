@@ -40,6 +40,9 @@ Signals stay the foundation (`createSignal`, `createMemo`), but Solid 2.0 makes 
 - SolidStart 2.x targets Solid 1.x (`solid-js ^1.9`, `@solidjs/router` below 2.0). A Solid 2.0 app pairs `@solidjs/router` 2.x or any other router (the 2.0 announcement names TanStack Router and Query as good fits, see [../meta-frameworks/tanstack-router.md](../meta-frameworks/tanstack-router.md) and [../data/tanstack-query.md](../data/tanstack-query.md)) with `@solidjs/vite-plugin`; server functions import from `@solidjs/web/server-functions`.
 - Lint with `eslint-plugin-solid` config `v2` (or `v2-strict`); dev builds print stable diagnostic codes such as `STRICT_READ_UNTRACKED`. Fix the cause; do not silence it with `untrack`.
 
+## Companion
+[svelte.md](./svelte.md) reaches similar fine-grained reactivity through a compiler and runes, where Solid exposes signals directly. [react.md](./react.md) is the contrast, since it re-renders components and leans on a compiler for memoization. For routing and data fetching on 2.0, see the TanStack entries linked in the gotchas above.
+
 ## Agent skills
 `solid-js` 2.x ships its own agent material inside the package: `node_modules/solid-js/skills/solid-2.0/SKILL.md` (primer and 1.x to 2.0 corrections), `skills/solid-2.0-cheatsheet`, `skills/reactivity-diagnostics` (one section per diagnostic code), and `CHEATSHEET.md`. The docs serve `docs.solidjs.com/llms.txt`, `llms-full.txt`, and `llms-small.txt`. Prefer these over memory for 2.0 code.
 

@@ -35,7 +35,11 @@ generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 - Upgrade with `nx migrate latest` then `nx migrate --run-migrations` (resumable, can hand prompt-based steps to an AI agent); multi-major jumps take `--multi-major-mode` (`direct` or `gradual`). Do not bump versions by hand.
 - Upgraded workspaces get `"affected": { "legacy": true }` in `nx.json`; delete it to opt in to task-based affected.
 - Config precedence is inferred tasks, then `targetDefaults`, then project-level config. The old "project.json is required" advice is wrong.
+- Angular 22 needs Nx 23.1+ (`@nx/angular` 23.0 caps Angular below 22). Let `nx migrate` move Nx and Angular together rather than bumping Angular alone.
 - Nx Cloud "agents" are now "workers" (`npx nx-cloud start-workers`); old names still work with a warning.
+
+## Companion
+[Turborepo](./turborepo.md) is the lighter JS-first task runner; Nx adds generators, inferred targets, and polyglot support on top of the same caching model.
 
 ## Agent skills
 `npx nx configure-ai-agents` sets up the Nx MCP server, `AGENTS.md`/`CLAUDE.md` rules, and the official Nx skills (as a Claude Code plugin, or copied into the workspace for other agents). Skills only: `npx skills add nrwl/nx-ai-agents-config`. Prefer them for Nx work.

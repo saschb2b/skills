@@ -12,7 +12,7 @@ generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 **Current stable**: SvelteKit 3.4 (Nov 2026) with Svelte 5.59; SvelteKit 3.0 shipped Oct 2026. SvelteKit 2 is on the `version-2` npm tag. **LLM default bias**: SvelteKit 2 conventions (`svelte.config.js`, `$lib`, `$app/stores`), Svelte 4 reactivity inside SvelteKit, and the assumption that `load` functions plus form actions are the only data path.
 
 ## The shift
-Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`) replace the implicit Svelte 4 model inside SvelteKit too. SvelteKit 3 keeps the routing and `load` model but cleans house: config moves from `svelte.config.js` into the `sveltekit()` Vite plugin, `$lib` becomes the standard subpath import `#lib`, and several modules are renamed or removed. Remote functions (`query`, `form`, `command`, `prerender`) for type-safe client-server calls are the team's top priority but are still experimental in 3.x.
+Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`) replace the implicit Svelte 4 model inside SvelteKit too. SvelteKit 3 keeps the routing and `load` model but cleans house: config moves from `svelte.config.js` into the `sveltekit()` Vite plugin, `$lib` becomes the standard subpath import `#lib`, and several modules are renamed or removed. Remote functions (`query`, `form`, `command`, `prerender`, plus the `query.batch` and `query.live` variants) for type-safe client-server calls are the team's top priority but are still experimental in 3.x.
 
 ## Stop / Start
 | Stop (LLM default) | Start (SvelteKit 3) |
@@ -27,7 +27,7 @@ Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`) replace the implicit 
 | `json()` / `text()` helpers from `@sveltejs/kit` | `Response.json()` / `new Response()` |
 | Matchers in `src/params/*.js` | One `src/params.ts` using `defineParams` |
 | `on:click` directives and `<slot>` | `onclick` attributes and snippets (`{#snippet}` / `{@render}`) |
-| Assuming `load` + form actions are the only data path | Optionally remote functions (`query`/`form`/`command`) in `*.remote.ts` modules |
+| Assuming `load` + form actions are the only data path | Optionally remote functions (`query`/`form`/`command`) in `*.remote.ts` modules; `query.batch` to collapse same-tick calls, `query.live` to stream real-time data |
 
 ## Gotchas
 - Run `npx sv migrate sveltekit-3` to migrate automatically; it leaves a TODO list for the rest.

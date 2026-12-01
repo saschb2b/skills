@@ -35,6 +35,9 @@ Nitro is the deploy-anywhere server toolkit (the engine under Nuxt) that builds 
 - h3 v2 (standalone) needs Node 20.19+, is ESM-only, and `new H3()` replaces `createApp`/`createRouter`. Deprecated v1 utility names mostly remain exported, but the renames are the forward path. Body helpers no longer use `destr`, so validate input yourself.
 - On Node, h3 v2 runs web-standard handlers through a compatibility layer (`srvx`); verify behavior on your target runtime.
 
+## Companion
+[Hono](hono.md) covers the same runtime-agnostic ground as a standalone framework. Nitro is the server layer that [Nuxt](../meta-frameworks/nuxt.md) builds on.
+
 ## Sources
 - https://nitro.build/blog/v3-rc
 - https://nitro.build/docs/migration

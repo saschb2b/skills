@@ -26,6 +26,7 @@ Better Auth is the fastest-rising option in 2026: a TypeScript-native, framework
 | `genericOAuth` + `signIn.oauth2({ providerId })` | `signIn.social({ provider })` (generic OAuth is a first-class social provider since 1.7) |
 | `experimental: { joins: true }` | `advanced: { database: { joins: true } }` |
 | The `oidcProvider` plugin or the built-in MCP plugin | `@better-auth/oauth-provider` and `@better-auth/mcp` |
+| `withMcpAuth` around an MCP route | `requireMcpAuth` from `@better-auth/mcp` (plus the `@better-auth/cimd` companion), with the `jwt()` plugin enabled |
 
 ## Gotchas
 - It requires a database and a configured adapter; that is the main tradeoff versus Auth.js's lighter footprint.
@@ -36,10 +37,12 @@ Better Auth is the fastest-rising option in 2026: a TypeScript-native, framework
 - Lucia is deprecated and sunset (now an educational resource). Do not recommend it as an installable library; point here instead.
 
 ## Agent skills
-Better Auth publishes official agent skills (`npx skills add better-auth/skills`). Prefer them. MCP server authorization ships as the separate `@better-auth/mcp` package since 1.7.
+Better Auth publishes official agent skills (`npx skills add better-auth/skills`). Prefer them. MCP server authorization ships as the separate `@better-auth/mcp` package since 1.7 (better-auth.com/docs/plugins/mcp), and it requires the `jwt()` plugin.
 
 ## Sources
 - https://www.better-auth.com/
 - https://better-auth.com/blog/1-7
 - https://better-auth.com/docs/concepts/cli
 - https://github.com/better-auth/better-auth/releases
+- https://better-auth.com/changelog
+- https://better-auth.com/docs/plugins/mcp

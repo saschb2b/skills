@@ -24,6 +24,7 @@ Codegen produces only types; runtime safety comes from inference. `openapi-types
 | Regenerating on every endpoint tweak | Regenerate only the types file; runtime code never changes |
 
 ## Gotchas
+- Since Dec 2025 the maintainers keep `openapi-fetch` and `openapi-react-query` in maintenance mode (no new features) to focus on `openapi-typescript` and its 8.0 roadmap. The runtime pieces still work, but treat them as frozen and weigh Hey API when you need active feature development.
 - Three packages with independent semver; fetch and react-query are still 0.x, so pin and check changelogs.
 - `openapi-react-query` is a thin wrapper and needs `@tanstack/react-query` v5 as a peer.
 - For a richer generated SDK plus Zod, Hey API is the heavier-featured alternative; this stack is the no-generated-hooks path.
@@ -35,3 +36,4 @@ Setup and the REST decision matrix are inlined in [setup.md](./setup.md). The st
 ## Sources
 - https://openapi-ts.dev/openapi-react-query/
 - https://openapi-ts.dev/openapi-fetch/
+- https://github.com/openapi-ts/openapi-typescript/discussions/2559
