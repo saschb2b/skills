@@ -1,7 +1,7 @@
 [
   {
     "path": "SKILL.md",
-    "sha256": "8fb8cad89b5a4556e5a866d63c87ab6b0f186bb2e13cdddf893a3eb60e181e6d"
+    "sha256": "0922c02e13048b385998031fe1d697074493dc8cbd90fa9e75c425535043ace8"
   },
   {
     "path": "permissions.yaml",
@@ -9,14 +9,18 @@
   },
   {
     "path": "references/exceptions.md",
-    "sha256": "661e72dd6d5faf9354235a88bfd1a43cad2d39e584f115c810637ec51bf482da"
+    "sha256": "8d4d7d56c7abbfb05574f5e4f6cd81ee1a6df968f19b53e50d9c44ca97ec5f2d"
   },
   {
     "path": "references/index.md",
-    "sha256": "5bbd11d0656fbec067daad5751ddefdcc86779cd62469fd4d411f1063d9bbab7"
+    "sha256": "a84a3f3e016cf49bdc681a92cb69675294076a4f82dec677a09408650e73fadf"
   },
   {
     "path": "references/lint-setup.md",
-    "sha256": "f62b4e799f37146f0b9498ed25b14b8bf7b2e8fdcdebfc205e46e7445cc64000"
+    "sha256": "0563fd9b9d199dbccb4d1ed947c95dde318c9a24efd36a3408402ad6449daab6"
+  },
+  {
+    "path": "references/log.md",
+    "sha256": "fe995195574acaf8ed226eca8648e502da962bf3bd596aacadd3f075c8197556"
   }
 ]

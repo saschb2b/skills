@@ -1,37 +1,46 @@
 ---
 type: Library Notes
 title: "OpenTelemetry JS"
-description: "SDK 2.0 dropped Node 14/16 (now `^18.19.0 || >=20.6.0`), raised TypeScript to 5.0.4+, retargeted ES2022, and removed classes and namespaces for tree-shaking, while keeping `@opentelemetry/api`..."
+description: "SDK 3.0 requires Node 22.15+, folds `sdk-trace-base`, `sdk-trace-node`, and `sdk-trace-web` into one `@opentelemetry/sdk-trace`, ships dual CJS/ESM with strict `exports` maps, and stabilizes logs by moving the Logs API into `@opentelemetry/api` 1.10."
 tags: [javascript, observability]
-generated: { by: claude-code/unversioned, at: 2026-06-04T00:00:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 ---
 # OpenTelemetry JS
 
-**Verified 2026-06-04.** Check the installed `@opentelemetry/*` SDK versions first; re-verify if newer than below.
+**Verified 2026-12-01.** Check the installed `@opentelemetry/*` SDK versions first; re-verify if newer than below.
 
-**Current stable**: SDK 2.x (stable packages >= 2.0.0, experimental >= 0.200.0). The `@opentelemetry/api` package stays on 1.x by design. **LLM default bias**: SDK 1.x packages, Node 14/16 setups, and class/namespace-heavy configuration with manual `NodeTracerProvider` wiring.
+**Current stable**: SDK 3.x (stable packages >= 3.0.0, experimental >= 0.300.0; 3.0 shipped Oct 2026). `@opentelemetry/api` stays on 1.x (1.10). SDK 2.x gets support until Oct 2027 and must stay on `api` 1.9.x. **LLM default bias**: SDK 1.x/2.x packages, `NodeTracerProvider` from `sdk-trace-node`, `BasicTracerProvider` from `sdk-trace-base`, `@opentelemetry/api-logs`, and Node 18/20 setups.
 
 ## The shift
-SDK 2.0 dropped Node 14/16 (now `^18.19.0 || >=20.6.0`), raised TypeScript to 5.0.4+, retargeted ES2022, and removed classes and namespaces for tree-shaking, while keeping `@opentelemetry/api` stable so instrumentation code is unaffected. Traces and metrics are stable; logs are a separate, pre-stable Logs Bridge API.
+SDK 3.0 raised the floor to Node 22.15, replaced the three trace SDK packages with a single `@opentelemetry/sdk-trace` (`TracerProvider`, no env-var reading), and moved builds to dual CJS/ESM behind strict `exports` maps so deep imports fail. Logs are now stable: the Logs API lives in `@opentelemetry/api` 1.10 and `@opentelemetry/sdk-logs` is 3.x. `NodeSDK` from `sdk-node` stays the recommended entry point and the place where `OTEL_*` env vars are honored.
 
 ## Stop / Start
-| Stop (SDK 1.x habits) | Start (SDK 2.x) |
+| Stop (SDK 1.x/2.x habits) | Start (SDK 3.x) |
 | --- | --- |
-| Installing on Node 14/16 | Node `^18.19.0 || >=20.6.0` |
+| Installing on Node 18/20 | Node `>=22.15.0` |
 | Hand-wiring every instrumentation | `getNodeAutoInstrumentations()` from `auto-instrumentations-node` |
-| `new NodeTracerProvider()` + manual processor/exporter boilerplate | `NodeSDK({ traceExporter, metricReader, instrumentations }).start()` |
-| Treating metrics as experimental | Metrics are stable; use `PeriodicExportingMetricReader` |
-| Expecting a stable logs API in `@opentelemetry/api` | The separate `@opentelemetry/api-logs` (alpha) |
-| Class/namespace imports | The functional exports per the 2.x upgrade guide |
+| `new NodeTracerProvider().register()` (`sdk-trace-node`) | `NodeSDK({ traceExporter, metricReaders, instrumentations }).start()`, or `TracerProvider` from `@opentelemetry/sdk-trace` plus manual `trace.setGlobalTracerProvider` / context manager / propagator |
+| `BasicTracerProvider`, `WebTracerProvider` | `TracerProvider` from `@opentelemetry/sdk-trace` (browser: `StackContextManager`) |
+| `new BatchSpanProcessor(exporter, opts)` | `new BatchSpanProcessor({ exporter, ...opts })` (same for `SimpleSpanProcessor`) |
+| `NodeSDK({ spanProcessor, metricReader, logRecordProcessor })` | Plural arrays: `spanProcessors`, `metricReaders`, `logRecordProcessors` |
+| `import { logs } from '@opentelemetry/api-logs'` | `import { logs, SeverityNumber } from '@opentelemetry/api'` (package removed) |
+| `import { tracing, node, api } from '@opentelemetry/sdk-node'` | Import from the owning package (`sdk-trace`, `api`, `core`, `sdk-metrics`, ...) |
+| Deep imports like `@opentelemetry/core/build/src/...` | Package-root imports only (`ERR_PACKAGE_PATH_NOT_EXPORTED` otherwise) |
+| Jaeger exporter / propagator, OpenTracing and OpenCensus shims | OTLP exporters and `W3CTraceContextPropagator` (all removed in 3.0) |
 
 ## Gotchas
-- `@opentelemetry/api` stays on 1.x; there is no "2.0" API package. Pin SDK packages (>=2.0.0) and experimental packages (>=0.200.0) consistently.
-- Logs are still alpha in JS and will fold into the core API once stabilized.
+- `@opentelemetry/api` stays on 1.x; there is no "2.0" or "3.0" API package. SDK 2.x cannot install alongside `api` 1.10, so upgrade stable (>=3.0.0) and experimental (>=0.300.0) packages together.
+- `TracerProvider` and `BatchSpanProcessor` from `sdk-trace` no longer read `OTEL_*` env vars (sampler, span limits, BSP settings). Use `NodeSDK` if you configure through the environment.
+- The `browser` field was replaced by `#platform` subpath imports: bundlers need `imports` support (webpack 5.54+, Jest 29.4+, Metro 0.81.3+), and a Node bundle built without the `node` condition gets the browser build.
+- The opentelemetry.io language page still lists JS logs as "Development"; the 3.0 release notes and migration guide are the source of record that logs are stable.
 - Load `sdk.start()` before importing instrumented libraries (preload via `--require`/`--import`).
 
 ## Companion
 Errors and frontend performance via [sentry.md](./sentry.md).
 
 ## Sources
-- https://opentelemetry.io/blog/2025/otel-js-sdk-2-0/
+- https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/3.x/migration-guide.md
+- https://github.com/open-telemetry/opentelemetry-js/releases/tag/v3.0.0
+- https://github.com/open-telemetry/opentelemetry-js/releases/tag/experimental%2Fv0.300.0
+- https://github.com/open-telemetry/opentelemetry-js/releases/tag/api%2Fv1.10.0
 - https://opentelemetry.io/docs/languages/js/

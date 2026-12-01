@@ -3,7 +3,7 @@ type: Library Notes
 title: "API codegen setup (full teachable reference)"
 description: "Self-contained setup for the api-codegen tools, so this skill teaches the whole workflow without any other skill installed."
 tags: [javascript, api-codegen]
-generated: { by: claude-code/unversioned, at: 2026-06-05T00:00:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 ---
 # API codegen setup (full teachable reference)
 
@@ -19,7 +19,7 @@ export default defineConfig({
   input: "./openapi.yaml",
   output: "src/client",
   plugins: [
-    "@hey-api/client-fetch", // a client is REQUIRED since v0.51 (fetch/axios/next/...)
+    "@hey-api/client-fetch", // the default client; swap for -axios/-next/-ky/-ofetch/... to change it
     "@hey-api/typescript",
     "@hey-api/sdk",
     "@tanstack/react-query",
@@ -28,12 +28,14 @@ export default defineConfig({
 });
 ```
 
-Pin an exact version (`npm i -D -E @hey-api/openapi-ts`); the package is pre-1.0. Add `"codegen:api": "openapi-ts"` to `package.json`. Configure the client at runtime on the generated instance, not in the codegen config:
+Pin an exact version (`npm i -D -E @hey-api/openapi-ts`); the package is pre-1.0. Add `"codegen:api": "openapi-ts"` to `package.json`. Each plugin is listed once (0.99+ merges duplicate entries rather than keeping the last). Configure the client at runtime on the generated instance, not in the codegen config:
 
 ```ts
 import { client } from "./client/client.gen";
 client.setConfig({ baseUrl: "https://api.example.com", auth: () => token });
 ```
+
+If the client must be configured before first use, point the client plugin at a file instead (`{ name: "@hey-api/client-fetch", runtimeConfigPath: "./src/hey-api.ts" }`) and export a `createClientConfig` from it.
 
 The TanStack plugin emits options factories, not hooks. Spread them into TanStack's own hooks:
 
@@ -81,7 +83,7 @@ output: {
 },
 ```
 
-The flag is `useInfinite`, not `useInfiniteQuery`. Emit Zod with a separate output target set to `client: "zod"`. v8 notes: `httpClient` now defaults to `fetch`; mock config moved to a `generators` array (`mock: { generators: [{ type: "msw" }, { type: "faker" }] }`) and `mock: true` emits both MSW and Faker; non-GET query keys are namespaced by verb (`["POST", "/pets", body]`); Orval is ESM-only and needs Node 22.18+.
+The flag is `useInfinite`, not `useInfiniteQuery`. Emit Zod with a separate output target set to `client: "zod"`. v8 notes: `httpClient` now defaults to `fetch`; external `$ref`s are refused unless listed in `input.parserOptions.externalRefs.allow` (since 8.22); mock config moved to a `generators` array (`mock: { generators: [{ type: "msw" }, { type: "faker" }] }`) and `mock: true` emits both MSW and Faker; non-GET query keys are namespaced by verb (`["POST", "/pets", body]`); Orval is ESM-only and needs Node 22.18+.
 
 ## openapi-typescript + openapi-fetch + openapi-react-query (REST, no generated hooks)
 
@@ -131,7 +133,7 @@ const config: CodegenConfig = {
 export default config;
 ```
 
-For TanStack Query plus a custom fetch wrapper, add `config.documentMode: "string"` so the codegen emits `TypedDocumentString`.
+For TanStack Query plus a custom fetch wrapper, add `config.documentMode: "string"` so the codegen emits `TypedDocumentString`. cli 8 / client-preset 7 need Node 22.18+ and `graphql` 16 or 17; for ESM output set `importExtension: ".js"` (the old `emitLegacyCommonJSImports` flag is removed).
 
 > CRITICAL. `documentMode: "string"` paired with Apollo or urql types all results as `any`. Those clients want the AST default. Only use `"string"` with TanStack Query and a custom fetch wrapper. (Apollo also recommends `typescript-operations` + `typed-document-node` over this preset; see `graphql-codegen.md`.)
 

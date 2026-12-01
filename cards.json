@@ -304,9 +304,9 @@
       "title": "javascript-ecosystem",
       "description": "Default to the latest stable major versions of JavaScript and TypeScript frameworks and their current paradigms, instead of the older versions and patterns that dominate LLM training data. A...",
       "risk_tier": "executable-L1",
-      "target_digest": "sha256:966d0604731c9223fb3371848a05130aa09ee4b076d3a416a697fa565489e887",
+      "target_digest": "sha256:27c9d0b999be4467a62a49be9cda9b3a547108c691c8071bc004678e192a1e58",
       "identity": "did:web:saschb2b.com",
-      "expires": "2027-07-27",
+      "expires": "2027-12-01",
       "capability": {
         "model": "executable",
         "manifest_declared": "permissions.yaml",
@@ -317,10 +317,16 @@
         "network_evidence": [],
         "shell_evidence": [],
         "declared_external_sources": [
-          "https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0",
+          "https://ai-sdk.dev/docs/getting-started/coding-agents",
+          "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
           "https://analogjs.org/docs",
+          "https://analogjs.org/docs/features/api/overview",
           "https://analogjs.org/docs/features/routing/overview",
+          "https://analogjs.org/docs/guides/migrating-v2-to-v3",
+          "https://angular.dev/ai/agent-skills",
           "https://angular.dev/ai/mcp",
+          "https://angular.dev/api/platform-browser/animations/async/provideAnimationsAsync",
+          "https://angular.dev/guide/aria/overview",
           "https://angular.dev/guide/signals",
           "https://angular.dev/guide/testing",
           "https://angular.dev/guide/testing/migrating-to-vitest",
@@ -330,13 +336,7 @@
           "https://api.example.com/v1/",
           "https://app.posthog.com",
           "https://astro.build/blog/astro-5/",
-          "https://authjs.dev/getting-started/migrating-to-v5",
-          "https://base-ui.com/react/overview/quick-start",
-          "https://biomejs.dev/",
-          "https://biomejs.dev/linter/plugins/",
-          "https://blog.date-fns.org/v40-with-time-zone-support/",
-          "https://blog.vuejs.org/",
-          "https://bun.com/blog"
+          "https://astro.build/blog/astro-7"
         ]
       },
       "layers": [
@@ -579,9 +579,9 @@
       "title": "react-compiler",
       "description": "Write and review React code as if the React Compiler is enabled. Skip manual useMemo, useCallback, and React.memo by default, and audit existing code for stale manual memoization. Use when writing or...",
       "risk_tier": "executable-L1",
-      "target_digest": "sha256:29a409869e1c79240ba6e2edf6910068ef7e95948988b7c09c9d94516e1e3ffc",
+      "target_digest": "sha256:765304060ba4e4c6fd07fa6700746d6d817be9ce5a21f4ad85f91d5f2e4fcc5e",
       "identity": "did:web:saschb2b.com",
-      "expires": "2027-07-27",
+      "expires": "2027-12-01",
       "capability": {
         "model": "executable",
         "manifest_declared": "permissions.yaml",
@@ -592,6 +592,13 @@
         "network_evidence": [],
         "shell_evidence": [],
         "declared_external_sources": [
+          "https://github.com/facebook/react/blob/main/packages/eslint-plugin-react-hooks/CHANGELOG.md",
+          "https://react.dev/blog/2025/10/07/react-compiler-1",
+          "https://react.dev/reference/eslint-plugin-react-hooks",
+          "https://react.dev/reference/eslint-plugin-react-hooks/lints/refs",
+          "https://react.dev/reference/eslint-plugin-react-hooks/lints/unsupported-syntax",
+          "https://react.dev/reference/react-compiler/logger",
+          "https://react.dev/reference/react-compiler/panicThreshold",
           "https://saschb2b.com/blog/react-compiler-year-in-review"
         ]
       },

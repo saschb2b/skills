@@ -1,6 +1,6 @@
 # Client state and data fetching
 
-- [Jotai](jotai.md) - The v2 API exposed a framework-agnostic store (`createStore()` with `store.get`/`store.set`/`store.sub`) and split vanilla (`jotai/vanilla`) from React (`jotai/react`), so atoms can be read and...
+- [Jotai](jotai.md) - v3 keeps the v2 atom and store model but goes ESM-only on React 18+, TS 5.5+, and Node 22.12+, moves `atomFamily` and the Babel plugins to separate packages, and drops `loadable`, `setSelf`, and `delay` in favor of `unwrap`, `onMount`, and custom hooks.
 - [NgRx](ngrx.md) - NgRx is Angular's dominant state library (its Redux Toolkit).
 - [Pinia](pinia.md) - Pinia is the official, default Vue store; Vuex is maintenance-only and should not be reached for in new code.
 - [Redux Toolkit (RTK + RTK Query)](redux-toolkit.md) - Redux is RTK now. Redux Toolkit is the official way to write Redux, and `createStore` is formally deprecated in the core.

@@ -3,16 +3,16 @@ type: Library Notes
 title: "Vue"
 description: "`<script setup>` Composition API is the idiomatic default."
 tags: [javascript, frameworks]
-generated: { by: claude-code/unversioned, at: 2026-06-05T00:00:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 ---
 # Vue
 
-**Verified 2026-06-05.** Check the installed `vue` version first; re-verify if newer than below.
+**Verified 2026-12-01.** Check the installed `vue` version first; re-verify if newer than below.
 
-**Current stable**: 3.5 (3.6 with Vapor Mode in beta). **LLM default bias**: Vue 2 Options API, `Vue.component`, mixins, Vuex, plus Options-heavy early Vue 3.
+**Current stable**: 3.5 (3.5.46, Nov 2026). 3.6 with Vapor Mode is in release candidate (rc since Jul 2026, npm `rc` tag), not yet stable. **LLM default bias**: Vue 2 Options API, `Vue.component`, mixins, Vuex, plus Options-heavy early Vue 3.
 
 ## The shift
-`<script setup>` Composition API is the idiomatic default. Shared logic moves from mixins to composables, state from Vuex to Pinia, two-way binding to `defineModel()`. Vue 3.6 adds Vapor Mode, an opt-in virtual-DOM-free compile path for Solid and Svelte-class performance, still experimental.
+`<script setup>` Composition API is the idiomatic default. Shared logic moves from mixins to composables, state from Vuex to Pinia, two-way binding to `defineModel()`. Vue 3.6 adds Vapor Mode, an opt-in virtual-DOM-free compile path for Solid and Svelte-class performance. The 3.6 RC calls Vapor feature-complete and recommends partial adoption (one hot page) or small all-Vapor apps, but 3.6 itself has not shipped stable.
 
 ## Stop / Start
 | Stop (LLM default) | Start (current Vue) |
@@ -27,7 +27,8 @@ generated: { by: claude-code/unversioned, at: 2026-06-05T00:00:00Z }
 | String `ref` + `this.$refs` | `useTemplateRef('name')` (3.5); `useId()` for SSR-safe ids |
 
 ## Gotchas
-- Vapor Mode is opt-in via `<script setup vapor>` (or `createVaporApp` for a whole app) and not production-ready in the 3.6 alpha/beta. Do not assume it.
+- Vapor Mode is opt-in per component via `<script setup vapor>` (or `<script vapor>`), or for a whole app via `createVaporApp()`. Mixing Vapor components into a normal `createApp()` app needs `vaporInteropPlugin`. It ships only in the 3.6 RC; do not assume it on a 3.5 project.
+- Vapor components do not support the Options API, `app.config.globalProperties`, or `v-memo`; `getCurrentInstance()` returns `null`, and events are delegated to `document`. Keep Vapor and VDOM regions separate rather than nesting them back and forth.
 - The 3.6 reactivity rewrite is internal and mostly backward compatible. Retest performance-sensitive code.
 - `defineModel()` replaces the old `modelValue` prop plus `update:modelValue` emit pattern.
 
@@ -38,3 +39,5 @@ Vue publishes official `llms.txt` and `llms-full.txt` (vuejs.org/llms.txt) for a
 - https://vuejs.org/about/releases
 - https://blog.vuejs.org/
 - https://github.com/vuejs/core/releases
+- https://github.com/vuejs/core/releases/tag/v3.6.0-rc.1
+- https://vuejs.org/llms.txt

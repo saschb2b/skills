@@ -3,13 +3,13 @@ type: Library Notes
 title: "Orval (REST / OpenAPI)"
 description: "Orval still defaults to generating named hooks, but it is now configurable: you can suppress hooks (`useQuery: false`) and emit `queryOptions` instead, choose the HTTP layer via `httpClient`..."
 tags: [javascript, api-codegen]
-generated: { by: claude-code/unversioned, at: 2026-06-04T00:00:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 ---
 # Orval (REST / OpenAPI)
 
-**Verified 2026-06-04.** Check the installed `orval` version first; re-verify if newer than below.
+**Verified 2026-12-01.** Check the installed `orval` version first; re-verify if newer than below.
 
-**Current stable**: v8 (8.15). **LLM default bias**: Orval 6.x, and the assumption that Orval *only* emits named hooks like `useGetPets` / `useCreatePet`, one per operation, with no escape hatch.
+**Current stable**: v8 (8.51; frequent minor releases). **LLM default bias**: Orval 6.x, and the assumption that Orval *only* emits named hooks like `useGetPets` / `useCreatePet`, one per operation, with no escape hatch.
 
 ## The shift
 Orval still defaults to generating named hooks, but it is now configurable: you can suppress hooks (`useQuery: false`) and emit `queryOptions` instead, choose the HTTP layer via `httpClient` independently of the query layer, and toggle `useQuery`/`useInfiniteQuery`/`useMutation`/`useSuspenseQuery`. So unlike Hey API or openapi-fetch (agnostic-first), Orval is hooks-first but options-capable. LLMs are not wrong that it emits `useGetPets`, just incomplete.
@@ -28,10 +28,13 @@ Orval still defaults to generating named hooks, but it is now configurable: you 
 - v8 carried breaking changes versus v7 (mock config moved to a `generators` array; query keys now include the HTTP verb for non-GET ops). Re-read config when upgrading.
 - For React Query v5, ensure the output targets v5 (suspense and infinite signatures differ from v4).
 - The query-block flag is `useInfinite` (not `useInfiniteQuery`); `mock: true` now emits both MSW and Faker; v8 is ESM-only (Node 22.18+).
+- Since 8.22 Orval refuses external `$ref`s (other files or URLs) by default for security. Allow trusted documents with `input.parserOptions.externalRefs.allow: ['./schemas/pet.yaml']`; `['*']` restores the old behavior but lets a spec read arbitrary files and URLs.
+- `includeZodSchemaInArguments` is deprecated in favor of `includeSchemaInArguments` (8.49).
 
 ## Companion
 Setup for the alternatives is inlined in [setup.md](./setup.md). The standalone **codegen-api** skill is an optional deeper dive on choosing between Orval, Hey API, and openapi-fetch.
 
 ## Sources
 - https://orval.dev/reference/configuration/output
+- https://orval.dev/docs/reference/configuration/input
 - https://github.com/orval-labs/orval/releases

@@ -1,7 +1,7 @@
 # Testing
 
 - [Angular testing (TestBed, Karma to Vitest)](angular-testing.md) - Karma was deprecated (2023).
-- [Cypress](cypress.md) - Cypress is still actively developed (v15 adds AI-assisted authoring, a command-log refresh, ESM and TS fixes), but its position shifted to runner-up behind Playwright for new e2e projects.
+- [Cypress](cypress.md) - Cypress is still actively developed (v16 adds native browser networking with HTTP/2, faster typing and visibility checks, `cy.getByRole`, and agent tooling), but its position shifted to runner-up behind Playwright for new e2e projects.
 - [Jest](jest.md) - Jest 30 is faster and leaner with a modernized toolchain (jsdom 26, dropped legacy Node).
 - [Playwright](playwright.md) - Playwright is the dominant modern end-to-end default, ahead of Cypress on satisfaction and adoption.
 - [Testing Library (React + user-event)](testing-library.md) - From RTL 16, `@testing-library/dom` is a separate peer dependency you install explicitly, and RTL 16 supports React 19.

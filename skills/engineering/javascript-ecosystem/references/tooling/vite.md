@@ -1,32 +1,44 @@
 ---
 type: Library Notes
 title: "Vite"
-description: "Vite is ESM-only since v7."
+description: "Vite 8 replaced the esbuild plus Rollup pair with Rolldown as its single Rust bundler and Oxc as its transformer and minifier, and it is ESM-only."
 tags: [javascript, tooling]
-generated: { by: claude-code/unversioned, at: 2026-06-04T00:00:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 ---
 # Vite
 
-**Verified 2026-06-04.** Check the installed `vite` version first; re-verify if newer than below.
+**Verified 2026-12-01.** Check the installed `vite` version first; re-verify if newer than below.
 
-**Current stable**: v7 line, with v8 shipping Rolldown as the single unified bundler. **LLM default bias**: Vite 4 and 5. The esbuild (dev) plus Rollup (build) dual-bundler model, CommonJS-compatible configs, and Node 16/18 baselines.
+**Current stable**: v8 (8.4, Nov 2026); v8.0 shipped Mar 2026. 7.3 and 8.3 still get important fixes. **LLM default bias**: Vite 4 and 5. The esbuild (dev) plus Rollup (build) dual-bundler model, `build.rollupOptions`, the `esbuild` config key, CommonJS-compatible configs, and Node 16/18 baselines.
 
 ## The shift
-Vite is ESM-only since v7. v8 ships Rolldown, a Rust bundler, as one unified bundler replacing both esbuild's transform role and Rollup, for much faster builds with broad plugin compatibility. The Environment API (introduced in v6) keeps maturing but is still not marked stable.
+Vite 8 replaced the esbuild plus Rollup pair with Rolldown as its single Rust bundler and Oxc as its transformer and minifier, and it is ESM-only (since v7). Config moved with it: `rollupOptions` became `rolldownOptions`, the `esbuild` key became `oxc`, Lightning CSS is the default CSS minifier, and esbuild is now only an optional dependency. The Environment API (introduced in v6) is still not marked stable.
 
 ## Stop / Start
-| Stop (LLM default) | Start (current Vite) |
+| Stop (LLM default) | Start (Vite 8) |
 | --- | --- |
-| Scaffolding Vite 4 or 5 | `npm create vite@latest` |
-| "esbuild for dev, Rollup for build" mental model | Rolldown as the one bundler (v8) |
+| Scaffolding Vite 4 to 7 | `npm create vite@latest` |
+| "esbuild for dev, Rollup for build" mental model | Rolldown as the one bundler, Oxc for transforms and minify |
+| `build.rollupOptions` / `worker.rollupOptions` | `build.rolldownOptions` / `worker.rolldownOptions` |
+| `esbuild: { ... }` config, `transformWithEsbuild` | `oxc: { ... }`, `transformWithOxc` |
+| `optimizeDeps.esbuildOptions` | `optimizeDeps.rolldownOptions` |
+| Object-form `output.manualChunks` | `codeSplitting` (object form removed, function form deprecated) |
+| `vite-tsconfig-paths` plugin for aliases | `resolve.tsconfigPaths` (built in since 8.0) |
+| `@vitejs/plugin-react` with Babel for Fast Refresh | `@vitejs/plugin-react` v6 (Oxc refresh, no Babel; React Compiler via `reactCompilerPreset`) |
 | CommonJS `vite.config.js` with `require` | ESM config (`export default defineConfig(...)`) |
-| Targeting Node 16 or 18 | Node 20.19+ / 22.12+ |
-| Treating the Environment API as stable | Use it knowing it is still experimental |
+| Targeting Node 16 or 18 | Node 20.19+ / 22.12+ (prefer an LTS line: 22, 24, or 26) |
 
 ## Gotchas
-- Most Rollup plugins work under Rolldown, but custom Rollup options may need renaming. Verify plugin compatibility.
-- ESM-only means there is no CommonJS entry; tooling that `require()`'d Vite must switch to dynamic `import()`.
+- Vite 8 auto-converts old `esbuild` and `rollupOptions` config, but not everything maps: `esbuild.banner`/`footer` need a plugin, and property mangling and `esbuild.supported` have no equivalent.
+- CommonJS default-import interop changed; `legacy.inconsistentCjsInterop: true` restores the old behavior temporarily. `build.commonjsOptions` is now a no-op.
+- `build.minify: 'esbuild'` and `build.cssMinify: 'esbuild'` still work but need `esbuild` installed as a devDependency. Plugins that import esbuild must depend on it themselves.
+- Oxc does not lower native decorators, and plugin-legacy no longer does ES5 transforms. Use Babel or SWC where needed.
+- Default browser target rose to Chrome/Edge 111, Firefox 114, Safari 16.4.
+- 8.4 adds `server.fs.strict: 'extended'` (allow-list file serving); the team plans to make it the default in the next major.
+- Low-risk path for large apps: move to `rolldown-vite` on Vite 7 first, then to Vite 8.
 
 ## Sources
-- https://vite.dev/releases
+- https://vite.dev/blog/announcing-vite8
+- https://vite.dev/blog/announcing-vite8-4
 - https://vite.dev/guide/migration
+- https://vite.dev/releases

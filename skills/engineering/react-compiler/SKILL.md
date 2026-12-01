@@ -2,7 +2,7 @@
 name: react-compiler
 description: Write and review React code as if the React Compiler is enabled. Skip manual useMemo, useCallback, and React.memo by default, and audit existing code for stale manual memoization. Use when writing or refactoring any React component in a React 19+ codebase, when reviewing a React PR, when setting up the eslint-plugin-react-hooks configuration, or when seeing memoization patterns in code an LLM produced. Counterweight to pre-compiler React in LLM training corpora, which biases default output toward manual memoization unless prompted otherwise.
 tags: [frontend, react, review]
-date: 2026-05-12
+date: 2026-12-01
 source_post: react-compiler-year-in-review
 ---
 
@@ -51,20 +51,20 @@ Keep manual `useMemo` or `useCallback` only in these cases:
 2. **Expensive non-render work the compiler cannot see through.** Parsing a large blob, building a large index, calling a heavy library. Keep, and add a comment explaining why.
 3. **Effect dependencies that must be stable for correctness.** If a dependency would trip the effect every render without the wrap, keep it.
 
-Anything outside these three cases gets deleted.
+Anything outside these three cases gets deleted. The React team's own guidance is the same split: rely on the compiler in new code, and in existing code either leave memoization in place or test before removing it, because removal can change the compiled output.
 
 ## Audit workflow on an existing codebase
 
-1. **Confirm compiler is enabled.** Check `next.config` (`experimental.reactCompiler`), `vite.config` or `babel.config` (`babel-plugin-react-compiler`), or framework defaults for Expo and TanStack Start. If not enabled, propose enabling first. Do not strip memoization on a compiler-off codebase.
-2. **Confirm `eslint-plugin-react-hooks` is at v6+.** The compiler rules merged in from the deprecated `eslint-plugin-react-compiler` in late 2025.
-3. **Promote lint rules to `error`.** `recommended` ships most at `warn`, which means CI does not fail on silent compiler skips. See [lint-setup.md](./references/lint-setup.md) for the strict configuration.
-4. **Sweep manual memoization.** Delete `useMemo`, `useCallback`, `React.memo` that do not match one of the three exceptions.
-5. **Run lint. Fix silent skips iteratively.** Silent skips cascade: fixing an upstream skip can reveal a second issue downstream. First run gives the count. Subsequent runs give the truth.
+1. **Confirm compiler is enabled.** Check `next.config` (top-level `reactCompiler: true` since Next.js 16; `experimental.reactCompiler` only on 15.x), `vite.config` (`@vitejs/plugin-react` v6 removed the inline `babel` option, so look for `reactCompilerPreset` via `@rolldown/plugin-babel`, or the experimental native `react({ compiler: true })`), `babel.config` (`babel-plugin-react-compiler`), or Expo (on by default from SDK 54). If not enabled, propose enabling first. Do not strip memoization on a compiler-off codebase.
+2. **Confirm `eslint-plugin-react-hooks` is at v7+.** The compiler rules merged in from the retired `eslint-plugin-react-compiler` in late 2025, and v7 turned them all on in `recommended`.
+3. **Promote the warn-level rules to `error`.** `recommended` ships the compiler rules at `error` except `unsupported-syntax` and `incompatible-library`, which stay at `warn`. See [lint-setup.md](./references/lint-setup.md) for the strict configuration.
+4. **Sweep manual memoization.** Delete `useMemo`, `useCallback`, `React.memo` that do not match one of the three exceptions, one component at a time, with tests or a profiler check after each.
+5. **Fix silent skips iteratively.** Lint does not see every skip: the compiler's not-yet-supported ("todo") bails have no lint rule. Log them with the compiler `logger` (`CompileError` events) or check for the Memo badge in React DevTools. Skips cascade: fixing an upstream skip can reveal a second issue downstream. First run gives the count. Subsequent runs give the truth.
 6. **Track `"use no memo"` directives.** Each is a performance cliff with a TODO behind it. Grep the count over time as a health metric.
 
 ## When the compiler silently bails
 
-Five patterns drop the surrounding function out of compilation. The lint rules above catch them when configured strictly. Full list, code examples, and fixes in [exceptions.md](./references/exceptions.md).
+Five patterns drop the surrounding function out of compilation. Lint catches some of them; the rest are compiler todo bails that only the compiler logger or DevTools reveal. Full list, code examples, and fixes in [exceptions.md](./references/exceptions.md).
 
 ## Output format for an audit
 

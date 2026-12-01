@@ -3,13 +3,13 @@ type: Library Notes
 title: "UnoCSS"
 description: "UnoCSS is an atomic-CSS engine (instant, on-demand, preset-driven), not a fixed framework."
 tags: [javascript, ui]
-generated: { by: claude-code/unversioned, at: 2026-06-04T00:00:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 ---
 # UnoCSS
 
-**Verified 2026-06-04.** Check the installed `unocss` version and `uno.config.ts` presets first; re-verify if newer than below.
+**Verified 2026-12-01.** Check the installed `unocss` version and `uno.config.ts` presets first; re-verify if newer than below.
 
-**Current stable**: 66.x (66.7, May 2026); a single rolling major across all packages. **LLM default bias**: the old `presetUno()` / `@unocss/preset-uno` paired with `@unocss/reset`, and framing UnoCSS as a Tailwind clone rather than an engine.
+**Current stable**: 66.x (66.13, Nov 2026); a single rolling major across all packages. **LLM default bias**: the old `presetUno()` / `@unocss/preset-uno` paired with `@unocss/reset`, and framing UnoCSS as a Tailwind clone rather than an engine.
 
 ## The shift
 UnoCSS is an atomic-CSS engine (instant, on-demand, preset-driven), not a fixed framework. Its Tailwind-compatible layer now tracks Tailwind v4 via `preset-wind4`. `preset-uno` was deprecated in 66.0 in favor of `presetWind3`, and `presetWind4` is the Tailwind-v4-aligned preset that bundles its own reset and emits a CSS-variable-driven theme.
@@ -25,7 +25,8 @@ UnoCSS is an atomic-CSS engine (instant, on-demand, preset-driven), not a fixed 
 
 ## Gotchas
 - `preset-wind4` is opt-in, not yet the silent default in starters; confirm whether your scaffold wires `presetWind3` and migrate intentionally.
-- wind4 changes theme key shapes, so configs written against wind3 or Tailwind v3 need adjustment.
+- wind4 changes theme key shapes (`fontFamily` to `font`, `borderRadius` to `radius`, `boxShadow` to `shadow`, `fontSize`/`lineHeight`/`letterSpacing` into `text`), so configs written against wind3 or Tailwind v3 need adjustment.
+- wind4 applies variants left to right; set `variantApplyOrder: 'right-to-left'` to keep wind3 behavior. `presetRemToPx` is built in, and `presetLegacyCompat` is incompatible (wind4 emits OKLCH colors).
 - Dynamically constructed class names still need safelisting.
 
 ## Companion

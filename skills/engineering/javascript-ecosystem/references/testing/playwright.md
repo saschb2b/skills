@@ -3,16 +3,16 @@ type: Library Notes
 title: "Playwright"
 description: "Playwright is the dominant modern end-to-end default, ahead of Cypress on satisfaction and adoption."
 tags: [javascript, testing]
-generated: { by: claude-code/unversioned, at: 2026-06-04T00:00:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T00:00:00Z }
 ---
 # Playwright
 
-**Verified 2026-06-04.** Check the installed `@playwright/test` version first; re-verify if newer than below.
+**Verified 2026-12-01.** Check the installed `@playwright/test` version first; re-verify if newer than below.
 
-**Current stable**: 1.6x (2026). **LLM default bias**: 1.2x to 1.3x patterns, recommending Cypress as the e2e default, and treating Playwright as a newer alternative rather than the incumbent.
+**Current stable**: 1.65 (Nov 2026). **LLM default bias**: 1.2x to 1.4x patterns, recommending Cypress as the e2e default, treating Playwright as a newer alternative rather than the incumbent, and the `@playwright/experimental-ct-*` component-testing packages.
 
 ## The shift
-Playwright is the dominant modern end-to-end default, ahead of Cypress on satisfaction and adoption. It offers free parallelization and sharding, real multi-engine coverage (Chromium, Firefox, WebKit), and multi-tab and multi-context testing. Recent releases lean into agent-driven testing (auto-cleanup disposables, AI-optimized accessibility snapshots).
+Playwright is the dominant modern end-to-end default, ahead of Cypress on satisfaction and adoption. It offers free parallelization and sharding, real multi-engine coverage (Chromium, Firefox, WebKit), and multi-tab and multi-context testing. Recent releases lean hard into agent-driven testing: the MCP server and `playwright-cli` ship in the package (1.62), Test Agents (planner, generator, healer), WebMCP (1.64), and AI-oriented aria snapshots. Component testing moved off the experimental packages to a stable stories-and-gallery model on the main runner (1.62).
 
 ## Stop / Start
 | Stop (LLM default) | Start (current Playwright) |
@@ -21,12 +21,24 @@ Playwright is the dominant modern end-to-end default, ahead of Cypress on satisf
 | `page.waitForTimeout` and manual sleeps | Auto-waiting web-first assertions (`await expect(locator).toBeVisible()`) |
 | CSS or XPath selectors as the primary locator | Role, text, and label locators (`getByRole`, `getByText`, `getByLabel`) |
 | Manual browser and context teardown | `await using` disposables (1.59+) for automatic cleanup |
-| Planning component tests on `experimental-ct-*` | Vitest Browser Mode, or the main `@playwright/test` runner |
+| `@playwright/experimental-ct-react` / `-vue` with inline JSX `mount` | Stories (`*.story.*`) plus your own gallery page, mounted via the built-in `mount` fixture from `@playwright/test` |
+| Driving the browser from an agent via ad-hoc scripts | `npx playwright cli` (token-efficient, skills via `playwright-cli install --skills`) or `npx playwright mcp` |
 
 ## Gotchas
-- Component testing (`@playwright/experimental-ct-*`) is still experimental and is being pruned (Svelte and others removed). Use Vitest Browser Mode for component-level tests.
-- The bundled browser is now Chrome for Testing builds.
+- 1.65 dropped Node 20 (release notes), made sharded runs fail when no tests match (unless `--pass-with-no-tests`), and makes actions wait for elements to be not inert.
+- The `experimental-ct-*` packages stopped receiving updates (1.63); Svelte ct was removed in 1.59. Migrate to stories, or use Vitest Browser Mode for unit-level component tests.
+- 1.60 removed `Locator.ariaRef()` and the `videosPath` / `videoSize` context options.
+- Regenerate Test Agent definitions (`npx playwright init-agents --loop=claude`, or `vscode`, `codex`, `opencode`) after every Playwright upgrade.
+- The bundled browser is Chrome for Testing builds.
+
+## Companion
+Playwright covers e2e; unit and component tests go to [Vitest](vitest.md). [Cypress](cypress.md) is the runner-up e2e choice.
+
+## Agent skills
+First-party: `playwright-cli install --skills` (add `-g` for all projects) installs skills that teach coding agents the CLI commands.
 
 ## Sources
 - https://playwright.dev/docs/release-notes
-- https://github.com/microsoft/playwright/releases
+- https://playwright.dev/docs/test-components
+- https://playwright.dev/docs/test-agents
+- https://playwright.dev/docs/getting-started-cli

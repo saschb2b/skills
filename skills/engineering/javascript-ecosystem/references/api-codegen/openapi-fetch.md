@@ -7,7 +7,7 @@ generated: { by: claude-code/unversioned, at: 2026-06-04T00:00:00Z }
 ---
 # openapi-typescript + openapi-fetch + openapi-react-query
 
-**Verified 2026-06-04.** Check the installed `openapi-typescript`, `openapi-fetch`, and `openapi-react-query` versions first; re-verify if newer than below.
+**Verified 2026-12-01.** Check the installed `openapi-typescript`, `openapi-fetch`, and `openapi-react-query` versions first; re-verify if newer than below.
 
 **Current stable**: openapi-typescript 7.x; openapi-fetch 0.17; openapi-react-query 0.5. **LLM default bias**: openapi-typescript 5.x/6.x used types-only, then hand-written fetch calls or a separate hook codegen (e.g. `openapi-react-query-codegen` emitting `useFooServiceGetX`).
 
