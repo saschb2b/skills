@@ -1,0 +1,25 @@
+owner: leave-no-trace
+
+should_fire:
+  - my disk is almost full, the agents left worktrees everywhere, clean that up
+  - clean up after yourself before you finish this session
+  - /tmp keeps filling up with scratch folders from old agent sessions
+  - remove the git worktrees of branches that are already merged
+  - make our agent sessions stop leaving leftovers on my machine
+
+in_context:
+  - |-
+    Assistant: The PR is merged and CI is green.
+    User: Good. Now get rid of everything your sessions left lying around on this box, but don't touch anything still running.
+
+route_to_sibling:
+  - prompt: this file has dead code and stale comments, clean it up
+    expect: comment-stinky
+  - prompt: work on your own for a while and keep improving this repo
+    expect: autopilot
+
+should_not_fire:
+  - delete the node_modules folder in this project
+  - clean up the wording of this README
+  - squash these three commits into one
+  - write a script that rotates our server logs

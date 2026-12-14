@@ -5,7 +5,7 @@
 **Expert practice, packaged as checklists your coding agent can actually run.**
 
 [![skills.sh](https://skills.sh/b/saschb2b/skills)](https://skills.sh/saschb2b/skills)
-[![Skills](https://img.shields.io/badge/skills-26-2ea44f)](#skill-reference)
+[![Skills](https://img.shields.io/badge/skills-27-2ea44f)](#skill-reference)
 [![Docs](https://img.shields.io/badge/docs-saschb2b.com-0969da)](https://saschb2b.com/skills)
 [![License](https://img.shields.io/badge/license-MIT-0969da)](./LICENSE)
 
@@ -53,6 +53,7 @@ npx skills@latest add saschb2b/skills --skill to-story
 npx skills@latest add saschb2b/skills --skill no-slop
 npx skills@latest add saschb2b/skills --skill autopilot
 npx skills@latest add saschb2b/skills --skill fable-mode
+npx skills@latest add saschb2b/skills --skill leave-no-trace
 npx skills@latest add saschb2b/skills --skill game-design
 npx skills@latest add saschb2b/skills --skill trust-card
 npx skills@latest add saschb2b/skills --skill proof
@@ -92,6 +93,7 @@ Skills install by slug, and the agent auto-invokes one by reading its `descripti
 | **[mcp-server](./skills/engineering/mcp-server/SKILL.md)** | Build, extend, and maintain a Model Context Protocol server across its whole lifecycle against the current spec (`2025-11-25`). Scaffolds the five-layer architecture and picks a transport (stdio vs Streamable HTTP) and a bridge pattern, then carries the post-init weight: writing tool definitions agents read correctly, extending without breaking existing agents, versioning and deprecation, the security threat model (tool poisoning, token passthrough, prompt injection, OAuth 2.1), testing with the MCP Inspector, and publishing to the registry. Deep knowledge ships as a vendored OKF bundle (protocol, tool design, security, maintenance, testing, publishing). |
 | **[okf](./skills/engineering/okf/SKILL.md)** | Create, inspect, retrieve, author, revise, enrich, audit, repair, research, migrate, validate, and maintain portable Open Knowledge Format bundles. The skill routes each request to one narrow method, preserves claims during writing revisions, supports bounded evidence and impact work, and keeps Studio-specific artifacts optional outside OKF Studio. It also ships the v0.1 specification, structural templates, producer gates, and a zero-dependency validator with strict graph-connectivity checks. |
 | **[odsf](./skills/engineering/odsf/SKILL.md)** | Author, validate, and maintain a design system for AI agents as a conformant Open Design System Format (ODSF) bundle, a profile (v0.1) of OKF that adds machine-readable design tokens, runnable HTML/CSS example assets, and design-oriented concept types (Color, Typography, Component, Pattern, Behavior, Guideline). A command surface (`init`, `add`, `token`, `asset`, `enrich`, `link`, `index`, `log`, `validate`, `export`, `consume`) plus an implicit mode that conforms design knowledge whenever you document a token scale, a component, or a do/don't rule an agent will build from. Tokens live once and appear twice, as agent-readable frontmatter and as a runnable `tokens.css` projection, so describing the system and using it never diverge, and each concept can ship a self-rendering example an agent copies instead of paraphrases. Ships a zero-dependency conformance checker (`odsf-validate.mjs`). The hard rules are a non-empty `type` per concept and an `odsf_version` on the root index; everything else is structure consumers tolerate the absence of. |
+| **[leave-no-trace](./skills/productivity/leave-no-trace/SKILL.md)** | Make coding-agent sessions clean up after themselves and sweep what finished sessions left: stale git worktrees, nested checkouts, scratch folders, compiler temp files, orphaned processes. Ships `sweep.py`, a standard-library dry-run-first sweeper whose guards keep anything live (uncommitted or untracked changes, a process inside, an open PR, recent activity, invisible processes) and never delete branches. |
 
 ### Writing & workflow
 
