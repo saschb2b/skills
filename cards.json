@@ -1,7 +1,7 @@
 {
   "repo": "saschb2b/skills",
   "card_version": "0.1",
-  "count": 26,
+  "count": 27,
   "skills": [
     {
       "skill": "android-compose",
@@ -1549,6 +1549,62 @@
       "trust_score": 10,
       "reachable": 13,
       "rarity": "rare",
+      "art": {
+        "svg": "CARD.svg",
+        "hero": null
+      }
+    },
+    {
+      "skill": "leave-no-trace",
+      "bucket": "productivity",
+      "domain": "AI & Agents",
+      "title": "leave-no-trace",
+      "description": "Make coding-agent sessions clean up after themselves and sweep what finished sessions left behind (stale git worktrees, nested checkouts, scratch folders, temp and compiler files, orphaned processes)...",
+      "risk_tier": "executable-L1",
+      "target_digest": "sha256:321e95d82c765705466d02d05830d9e1754ee29eaee5f7d1d357a2c3aa74e072",
+      "identity": "did:web:saschb2b.com",
+      "expires": "2027-12-14",
+      "capability": {
+        "model": "executable",
+        "manifest_declared": "permissions.yaml",
+        "source": "declared",
+        "network": "see-manifest",
+        "shell": null,
+        "filesystem_writes": null,
+        "network_evidence": [],
+        "shell_evidence": [
+          "scripts/sweep.py",
+          "scripts/test_sweep.py"
+        ],
+        "declared_external_sources": []
+      },
+      "layers": [
+        "integrity",
+        "authorship",
+        "capability",
+        "content_provenance",
+        "vouching",
+        "freshness"
+      ],
+      "grades": {
+        "integrity": "STRONG",
+        "authorship": "ABSENT",
+        "capability": "MEDIUM",
+        "content_provenance": "UNVERIFIED",
+        "vouching": "ABSENT",
+        "freshness": "MEDIUM"
+      },
+      "notes": {
+        "integrity": "digest matches live bundle",
+        "authorship": "card is unsigned",
+        "capability": "permission manifest declared (enforce in sandbox)",
+        "content_provenance": "n/a for executable skills",
+        "vouching": "0 attestation(s) bound to this digest",
+        "freshness": "not expired"
+      },
+      "trust_score": 7,
+      "reachable": 13,
+      "rarity": "uncommon",
       "art": {
         "svg": "CARD.svg",
         "hero": null

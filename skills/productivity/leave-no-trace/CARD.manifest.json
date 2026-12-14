@@ -1,0 +1,18 @@
+[
+  {
+    "path": "SKILL.md",
+    "sha256": "15f9f3889f1bffe0eaee8b2d7c73ee25710292983145e11eead8593a7ef5dbc2"
+  },
+  {
+    "path": "permissions.yaml",
+    "sha256": "9373a465d92ad989f816bfd637e0b03ff6c17ac18eeb5068f360b321d3fe3455"
+  },
+  {
+    "path": "scripts/sweep.py",
+    "sha256": "f8172845942c333eb8131a92f4d59914fd46abe42848247410c9c89d86637061"
+  },
+  {
+    "path": "scripts/test_sweep.py",
+    "sha256": "6cbc94ae2fadb0bdef2e61c25a58b977a058ce0beff3eba9db1e7eb911799b18"
+  }
+]
