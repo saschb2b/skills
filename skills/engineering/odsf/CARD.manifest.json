@@ -1,11 +1,11 @@
 [
   {
     "path": "SKILL.md",
-    "sha256": "3286d6b2acc154482489c02bad2e106222abe460895acad9bf14af14dc26c9f9"
+    "sha256": "ae3f534528abb93b7c146cb5311beefc4578845698d8e8a24c681e2501de4f75"
   },
   {
     "path": "commands.md",
-    "sha256": "ba65bd318aa733820438e24d6eab5fa9215695d95e2e9068a6b23676c827ae9c"
+    "sha256": "3a955c74544edf4a89fdbf4820e33aec1a5d99de74e60d22fd0242c0cf1cbdf6"
   },
   {
     "path": "enrich-machine.md",
@@ -13,7 +13,7 @@
   },
   {
     "path": "odsf-validate.mjs",
-    "sha256": "c3130eac6abada8780eb5d5a9de96bda3dbbbab59d09182545be50d213c9c750"
+    "sha256": "7401c7ca9664c831f53ca6078619848e359830b8b97e3fa4f6cc8439e1645ada"
   },
   {
     "path": "permissions.yaml",
@@ -21,7 +21,7 @@
   },
   {
     "path": "spec.md",
-    "sha256": "345e168bae9c1bb168b50e23def230ee6d10e64cb3adbaee78426578c7fb3d3c"
+    "sha256": "7f7076910dcf602a94d681a8a62c5711b22f83b52ed99d30c18e23d156136fd8"
   },
   {
     "path": "templates.md",
