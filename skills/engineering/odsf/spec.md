@@ -1,8 +1,8 @@
 # ODSF v0.2 normative reference
 
-A faithful, structured distillation of the Open Design System Format v0.2 specification, the profile of [OKF v0.2](../okf/spec.md). Normative keywords (MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, REQUIRED) carry their RFC 2119 force. When this snapshot and the [upstream spec](https://github.com/saschb2b/Open-Design-System-Format/blob/main/SPEC.md) disagree, the upstream spec wins.
+A faithful, structured distillation of the Open Design System Format v0.2 specification, the profile of [OKF v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md). Normative keywords (MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, REQUIRED) carry their RFC 2119 force. When this snapshot and the [upstream spec](https://github.com/saschb2b/Open-Design-System-Format/blob/main/SPEC.md) disagree, the upstream spec wins.
 
-ODSF packages a **design system** as a self-contained *bundle* an AI agent can read, navigate, and apply to a task with no SDK, no platform, and no lock-in. It is a strict **profile of the [Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)**: everything OKF says about bundles, concepts, frontmatter, links, `index.md`, `log.md`, and versioning holds in ODSF unchanged. Where this spec is silent, the OKF spec governs; where the two conflict for a design concern, this spec governs within an ODSF bundle. On top of OKF's container, ODSF adds three things: a token model (§4), companion HTML/CSS assets (§6), and a design type vocabulary and body conventions (§5, §7).
+ODSF packages a **design system** as a self-contained *bundle* an AI agent can read, navigate, and apply to a task with no SDK, no platform, and no lock-in. It is a strict **profile of the [Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)**: everything OKF says about bundles, concepts, frontmatter, links, `index.md`, `log.md`, and versioning holds in ODSF unchanged. Where this spec is silent, the OKF spec governs; where the two conflict for a design concern, this spec governs within an ODSF bundle. On top of OKF's container, ODSF adds three things: a token model (§4), companion HTML/CSS assets (§6), and a design type vocabulary and body conventions (§5, §7).
 
 The one-sentence framing: **OKF told us how to bundle knowledge for an agent; design.md told us how to write down a design token; ODSF bundles a whole design system the OKF way, linked into a graph an agent navigates from a task to the rule it needs.**
 
@@ -72,7 +72,7 @@ A concept is OKF's: a YAML frontmatter block followed by a structural-markdown b
 | `type` | REQUIRED | string | The kind of design concept (§5). Descriptive, not registered. |
 | `tokens` | recommended | map | Machine-readable design tokens defined or used by this concept (§4). |
 | `examples` | recommended | list of paths | Companion asset files (HTML/CSS) that demonstrate this concept (§6). Bundle-absolute or relative paths. |
-| `status` | recommended | string | Lifecycle. Now an OKF v0.2 key, so see the reconciliation below before using `experimental`. |
+| `status` | recommended | string | Lifecycle. An OKF key since v0.2, so see the reconciliation below before using `experimental`. |
 | `applies_to` | optional | list of strings | Platforms or surfaces this concept governs (e.g. `[web, ios]`). Absent means "all". |
 
 As in OKF, producers **MAY** add any other keys, and consumers **SHOULD** preserve unknown keys and **MUST NOT** reject a document for having them. `tokens` and `examples` are conventions a design-aware consumer reads; an OKF-only consumer ignores them harmlessly.
@@ -222,6 +222,12 @@ okf_version: "0.2"
 `odsf_version` is REQUIRED for ODSF conformance (§1); `okf_version` is OKF's own optional declaration and SHOULD be present so OKF consumers know which container version they hold. Both use `<major>.<minor>`; minor versions are backward-compatible additions, a major version signals a breaking change. A consumer that does not understand a declared version SHOULD attempt best-effort consumption rather than refuse the bundle.
 
 **ODSF v0.2 tracks OKF v0.2.** The two numbers are kept aligned so "ODSF 0.2 profiles OKF 0.2" needs no lookup table, but they remain independent keys: a future ODSF revision against an unchanged OKF would move only `odsf_version`.
+
+**An OKF v0.3 consumer reads the same bundle a little differently.** This is a note of this skill, not text of the ODSF specification, which predates [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md). A bundle that declares `okf_version: "0.2"` stays readable, and three things change:
+
+- **`experimental` is not current.** OKF v0.3 says that a `status` outside its own three values is not `stable`. A consumer that filters for current knowledge leaves the concept out. Use `stable` with a `stale_after` for a component that others should already build on.
+- **An old confirmation does not count.** Only a `verified` event that is not older than `generated.at` raises the trust tier. A bundle that drops the events of a retuned token, as the `edit` command asks, reads the same in both versions.
+- **A path field without a leading `/` counts from the directory of its file**, and from the bundle root only as a fallback. Write `/references/brand.md` in `sources[].resource` to mean the root in both versions.
 
 ### Changes from ODSF v0.1
 
