@@ -9,6 +9,7 @@ should_fire:
   - trace what depends on this metric before we rename it
   - revise this concept so it is clearer without changing any claims
   - retrieve the bundle evidence that answers how net revenue is calculated
+  - our knowledge bundle still declares okf_version 0.2, bring it up to the current version of the format
 
 in_context:
   - |-
