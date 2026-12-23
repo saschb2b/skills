@@ -29,7 +29,7 @@ When you add a new skill, touch five places. Forgetting any of them silently deg
 4. `.claude-plugin/plugin.json`. Add `./skills/<bucket>/<slug>` to the `skills` array.
 5. `evals/cases/<slug>.yaml`. Invocation eval cases: a few `should_fire` prompts, a couple `should_not_fire`, and `route_to_sibling` cases for any skill it overlaps with. See [evals/README.md](evals/README.md).
 
-Then run `pnpm check` (which runs `node scripts/check-skills.mjs`) and `pnpm eval:validate`. The first enforces every skill rule below (the `: ` and ` #` frontmatter traps, `name` matching the folder, the 1024-char description cap, plugin.json registration, that every relative link inside the skill resolves, and that any `references/` directory is a conformant OKF bundle). The second checks the invocation cases are valid YAML, match the schema, and cover every skill. Both exit non-zero on any failure. Run them before you commit.
+Then run `pnpm check` (which runs `node scripts/check-skills.mjs`) and `pnpm eval:validate`. The first enforces every skill rule below (the `: ` and ` #` frontmatter traps, `name` matching the folder, the 1024-char description cap, plugin.json registration, that every relative link inside the skill resolves, and that any `references/` directory is a conformant OKF bundle in which every note has a `type`). The second checks the invocation cases are valid YAML, match the schema, and cover every skill. Both exit non-zero on any failure. Run them before you commit. After a change to `okf-validate.mjs`, also run `pnpm okf:test`.
 
 The `javascript-ecosystem` skill is a dated snapshot of a fast-moving ecosystem, so it carries extra anti-staleness machinery: a snapshot `date`, a per-notes-file `**Verified YYYY-MM-DD**` stamp, a freshness section in its `SKILL.md`, and `skills/engineering/javascript-ecosystem/MAINTENANCE.md`. Run `node scripts/check-freshness.mjs` to list the oldest entries due for a re-verify against official docs.
 
@@ -122,7 +122,7 @@ Body-side practice from the same guidance: link every load-bearing reference fil
 
 ## Vendored knowledge as OKF bundles
 
-When a skill carries substantial reference knowledge (detection catalogs, per-area notes, before/after guidance), that knowledge lives in `<skill>/references/` as a conformant [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog) bundle. SKILL.md stays the thin procedure and links into it.
+When a skill carries substantial reference knowledge (detection catalogs, per-area notes, before/after guidance), that knowledge lives in `<skill>/references/` as a conformant [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format) bundle. SKILL.md stays the thin procedure and links into it.
 
 Why a bundle, not loose files. A bundle is just markdown with frontmatter, so it ships inside the skill with no extra install and no dependency. Formatting the knowledge as OKF makes it navigable (progressive disclosure via `index.md`), portable (any agent or viewer reads it, no SDK), and citable, and it lets the knowledge be promoted to a standalone bundle later without a rewrite. Use it when the reference material is big enough to bloat SKILL.md or is reused; a small skill keeps its knowledge inline.
 
@@ -130,23 +130,23 @@ Why a bundle, not loose files. A bundle is just markdown with frontmatter, so it
 
 - **Creation.** New bundle or new concept file: invoke the `okf` skill and follow its `init`/`add` playbooks (descriptive `type`, recommended frontmatter, structural body, the sharpest markdown form per fact).
 - **Enrichment.** Growing a bundle from a source or deepening one: run the skill's `enrich` flow including the entity pass, so every load-bearing name the documents mention but never explain gets its own linked concept.
-- **Editing.** Any edit to an existing bundle triggers the skill's implicit-mode bookkeeping: refresh the concept's `timestamp`, append a dated `log.md` entry (heading is the bare ISO date), regenerate the affected `index.md`, and add a link with the relationship named in prose whenever an edit creates one.
-- **Validation.** Finish every bundle-touching change with the skill's `validate` command in strict mode (the producer gate: zero orphans, zero broken links), not just the default conformance check that CI runs. `pnpm check` passing is necessary, not sufficient.
+- **Editing.** Any edit to an existing bundle triggers the skill's implicit-mode bookkeeping: refresh the concept's `generated` after a meaningful change, append a dated `log.md` entry (heading is the bare ISO date), regenerate the affected `index.md`, and add a link with the relationship named in prose whenever an edit creates one.
+- **Validation.** Finish every bundle-touching change with the skill's `validate` command in strict mode (the producer gate: zero orphans, zero broken links, no page that readers skip), not just the default conformance check that CI runs. `pnpm check` passing is necessary, not sufficient.
 
 Rules for a `references/` bundle:
 
-- Every concept file carries YAML frontmatter with a non-empty `type` (the one hard OKF requirement). Recommended: `title`, a one-sentence `description`, `tags`, and an ISO 8601 `timestamp`. The `: ` and ` #` frontmatter traps apply here too, so quote any value that needs them.
-- A root `references/index.md` declares `okf_version: "0.1"` and lists each concept with its description. It is the only `index.md` in the bundle allowed frontmatter.
+- Every concept file carries YAML frontmatter with a non-empty `type`. Without it, OKF readers skip the file, and `pnpm check` fails. Recommended: `title`, a one-sentence `description`, `tags`, and `generated: { by, at }`. The `: ` and ` #` frontmatter traps apply here too, so quote any value that needs them.
+- A root `references/index.md` declares `okf_version` (`"0.3"` for a new bundle), a `title`, and a `description`, and lists each concept with its description. It is the only `index.md` in the bundle allowed frontmatter. Older bundles keep the version they declare until somebody migrates them with the `okf` skill.
 - Reserved filenames `index.md` and `log.md` are never concept files.
-- Cross-link with relative or bundle-absolute (`/foo.md`) paths, and name the relationship in the prose, not the link.
+- Cross-link with relative paths, which also resolve on GitHub, and name the relationship in the prose, not the link.
 
-Validate one bundle directly with the vendored checker; after producing or editing a bundle, run it with `--strict` (the producer gate, turning orphans and broken concept links into failures):
+Validate one bundle directly with the vendored checker; after producing or editing a bundle, run it with `--strict` (the producer gate, turning orphans, broken links, and unusable fields into failures):
 
 ```sh
 node skills/engineering/okf/okf-validate.mjs skills/<bucket>/<slug>/references --strict
 ```
 
-`check-skills.mjs` runs the non-strict form for every skill that has a `references/` directory and fails on a non-conformant bundle, so the hard rule is enforced on every commit; the strict pass is the agent's own bar when touching a bundle.
+`check-skills.mjs` runs the non-strict form for every skill that has a `references/` directory and fails on a non-conformant bundle or a note without a `type`, so the hard rules are enforced on every commit; the strict pass is the agent's own bar when touching a bundle.
 
 `javascript-ecosystem` follows this layout too: its ~90 per-tool notes live under `references/<category>/`. On top of the OKF bundle it carries the dated-snapshot machinery (a per-note `**Verified YYYY-MM-DD**` stamp, `scripts/check-freshness.mjs`, and `MAINTENANCE.md`), because a fast-moving ecosystem snapshot needs explicit re-verification.
 

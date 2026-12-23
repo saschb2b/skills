@@ -7,6 +7,8 @@
 //   - description missing or over 1024 chars
 //   - skill folder not registered in .claude-plugin/plugin.json
 //   - a relative markdown link inside the skill that does not resolve
+//   - a references/ directory that is not a conformant OKF bundle, or that has a
+//     note without a type, which OKF readers skip
 // Soft-warns when a skill is not linked from the root or bucket README.
 //
 // Run: node scripts/check-skills.mjs
@@ -14,7 +16,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname, relative, basename, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execFileSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -78,14 +80,13 @@ for (const file of skillFiles) {
     }
   }
 
-  // Vendored knowledge must be a conformant OKF bundle.
+  // Vendored knowledge must be a conformant OKF bundle. A note without a type does
+  // not break conformance, but no reader sees it.
   const refDir = join(skillDir, "references");
   if (existsSync(refDir)) {
-    try {
-      execFileSync("node", [okfValidate, refDir], { encoding: "utf8" });
-    } catch {
-      errors.push(`${rel}/references: not a conformant OKF bundle (run: node skills/engineering/okf/okf-validate.mjs ${rel}/references)`);
-    }
+    const { status, stdout } = spawnSync(process.execPath, [okfValidate, refDir], { encoding: "utf8" });
+    const problem = status !== 0 ? "not a conformant OKF bundle" : stdout.includes(": not a concept") ? "a note without a type" : null;
+    if (problem) errors.push(`${rel}/references: ${problem} (run: node skills/engineering/okf/okf-validate.mjs ${rel}/references)`);
   }
 }
 

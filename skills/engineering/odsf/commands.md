@@ -129,10 +129,10 @@ node odsf-validate.mjs path/to/bundle
 
 - **Errors (must fix).** Every non-reserved `.md` opens with frontmatter carrying a non-empty `type`, and the bundle-root `index.md` declares `odsf_version`.
 - **Structure (should hold).** `index.md` has no frontmatter except the root's version declaration. `log.md` date headings are `YYYY-MM-DD`. Reserved names are not used for concepts.
-- **Provenance (the inherited OKF v0.2 gate, `--strict` on a v0.2 container).** No leftover `timestamp` or `# Citations`, every `sources` entry has a `resource`, every `generated` has a `by`, and `status` is one of `draft|stable|deprecated|experimental`. Gated only once the root declares `okf_version: "0.2"`, so an ODSF bundle still on the v0.1 container stays clean.
+- **Provenance (the inherited OKF gate, `--strict` on a container of v0.2 or later).** No leftover `timestamp` or `# Citations`, every `sources` entry has a `resource`, every `generated` has a `by`, and `status` is one of `draft|stable|deprecated|experimental`. Gated only once the root declares `okf_version` 0.2 or later, so an ODSF bundle still on the v0.1 container stays clean.
 - **Warnings (judgment).** A missing `okf_version` (recommended, never required, only `odsf_version` is the added hard rule), a referenced example asset that is absent, an unresolved `{group.name}` token reference, a broken cross-link, a `*.wireframe.html` whose body markup diverges from its `*.example.html` sibling (the two views should share one body, spec §6), a non-ISO log date, an identity outside the actor convention, a `stale_after` that has passed, or a file that is not `.md`/`.html`/`.css`. None fail the bundle, because consumers tolerate them. Fix the real mistakes; leave the forward-references you meant.
 
-`odsf-validate.mjs` runs the full OKF check plus the ODSF additions, so it is a strict superset of `okf-validate.mjs`, use it (not the OKF checker) on an ODSF bundle, or a missing `odsf_version` slips through silently. The one place it is deliberately laxer than the OKF checker is `status`, where it also accepts ODSF's `experimental` extension.
+`odsf-validate.mjs` checks the inherited OKF rules plus the ODSF additions, so use it on an ODSF bundle, or a missing `odsf_version` slips through silently. It scans the frontmatter and does not parse the YAML. The `okf` skill's `okf-validate.mjs` does, so run that as well where it is installed: it finds a value that makes a whole page unreadable, a key that occurs twice, and an orphan. It does not know ODSF's `experimental` status, so leave out its `--strict` on a bundle that uses it.
 
 ## `export`: produce a bundle from a source
 
@@ -169,10 +169,11 @@ Optionally emit a **dense digest** beside the bundle — an `llms.txt` generated
 
 For the natural adopter, an OKF user whose bundle already describes a design system. Because ODSF rule 1 *is* OKF conformance (spec §1), a conformant OKF bundle is one line short of ODSF. Do not rebuild it with `export`; upgrade it in place.
 
-1. **Conform (required, one edit).** Add `odsf_version: "0.2"` to the bundle-root `index.md` frontmatter, beside the `okf_version` it already has. That alone makes `node odsf-validate.mjs` pass with zero errors, your bundle is now a conformant ODSF bundle. Switch your validator from `okf-validate.mjs` to `odsf-validate.mjs` (the strict superset) so the version rule is actually checked from here on.
+1. **Conform (required, one edit).** Add `odsf_version: "0.2"` to the bundle-root `index.md` frontmatter, beside the `okf_version` it already has. That alone makes `node odsf-validate.mjs` pass with zero errors, your bundle is now a conformant ODSF bundle. Run `odsf-validate.mjs` from here on, so the version rule is actually checked.
 2. **Enrich (optional, the upside).** Everything after step 1 is graceful gain, not conformance: lift hard-coded values out of prose into foundation `tokens` and project them with `token`; retype concepts to the §5 vocabulary (`Color`, `Component`, …); author `*.example.html` + `components.css` with `asset`; wire the graph with `link`; refresh indexes and log. Do as much or as little as you want, it is a valid bundle the whole way.
 
-3. **If the OKF bundle is still on the v0.1 container**, run OKF's own `migrate` first (`timestamp` becomes `generated: { by, at }`, `# Citations` becomes `sources`, the root declares `okf_version: "0.2"`), then declare `odsf_version: "0.2"`. Both are cheap, and the rule that matters in both formats is the same one: name the actor truthfully and never backfill a `verified` event that did not happen.
+3. **If the OKF bundle is still on the v0.1 container**, first do the v0.1 part of OKF's own migration (`timestamp` becomes `generated: { by, at }`, `# Citations` becomes `sources`, the root declares `okf_version: "0.2"`), then declare `odsf_version: "0.2"`. Both are cheap, and the rule that matters in both formats is the same one: name the actor truthfully and never backfill a `verified` event that did not happen.
+4. **If it already declares OKF v0.3**, leave that line as it is. ODSF asks for a conformant OKF bundle, not for a version of it (spec §1), and [spec.md](./spec.md) §10 says what differs.
 
 Touches: `index.md` (the one required edit), then whatever enrichment you choose.
 

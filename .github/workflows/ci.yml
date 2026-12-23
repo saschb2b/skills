@@ -1,8 +1,8 @@
 # Validates the repo on every push to main and every pull request.
 # Deterministic checks only (no model, no secrets): skill conventions, the
-# invocation eval cases (valid YAML, schema, coverage), and that no trust card
-# is stale against its bundle. The full `pnpm eval` routing run is an agent text
-# run and is not part of CI.
+# invocation eval cases (valid YAML, schema, coverage), the tests of the OKF
+# validator, and that no trust card is stale against its bundle. The full
+# `pnpm eval` routing run is an agent text run and is not part of CI.
 #
 # The card gate checks integrity (a digest recompute, fully offline). It does
 # NOT byte-diff the rendered feed, because re-verifying a sigstore signature
@@ -37,6 +37,8 @@ jobs:
         run: pnpm check
       - name: Eval cases (valid YAML, schema, coverage)
         run: pnpm eval:validate
+      - name: OKF validator
+        run: pnpm okf:test
       - name: Trust cards current (no card stale against its bundle)
         run: pnpm cards:check
       - name: Trust card visual identity
